@@ -93,13 +93,16 @@ const buttons = [stay, hit, double];
 });
 
 
-if(wallet){
-     buyChipsBlock.style.display = "none";
-            welcomeScreen.style.display = "none";
-            mainGame.style.display = "flex";
+// if(wallet){
+//      buyChipsBlock.style.display = "none";
+//             welcomeScreen.style.display = "none";
+//             mainGame.style.display = "flex";
 
-            walletDisplay.textContent = `$${wallet}`;
-}
+//             walletDisplay.textContent = `$${wallet}`;
+// }
+
+newStart.style.display = "none";
+walletBlock.style.display = "none";
 
 function createDeck() {
   const suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades'];
@@ -144,6 +147,7 @@ shuffleDeck(deckStack);
 newGame.onclick=()=>{
     // welcomeScreen.style.display = "none";
     buyChipsBlock.style.display = "flex";
+    walletBlock.style.display = "flex";
     purchaseChips();
 }
 
@@ -190,6 +194,7 @@ for( let i = 0; i< moneyAmount.length; i++){
             buyChipsBlock.style.display = "none";
             welcomeScreen.style.display = "none";
             mainGame.style.display = "flex";
+            newStart.style.display = "flex";
 
             
             bets.forEach(bb=>{

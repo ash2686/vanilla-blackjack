@@ -29,6 +29,9 @@
     cursor: pointer;
     transition: all .05s ease-out;
     box-shadow: 2px 2px 2px 2px grey;
+    display: none;
+    justify-content: center;
+    align-items: center;
 }
 
 #new-start:hover{
@@ -50,7 +53,7 @@
     height: 8rem;
     font-size: 1.5rem;
     border: 2px solid black;
-    display: flex;
+    /* display: flex; */
     flex-direction: column;
     justify-content: space-evenly;
     align-items: center;
@@ -61,6 +64,7 @@
     font-weight: bolder;
     border-radius: 10px;
     box-shadow: 2px 2px 2px 2px grey;
+    display: none;
 }
 
 #wallet-display{
