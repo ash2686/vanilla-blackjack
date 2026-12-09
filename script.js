@@ -1,0 +1,1008 @@
+// localStorage.removeItem("wallet");
+let mainContainer = document.querySelector(".main-contianer");
+let welcomeScreen = document.querySelector(".welcome-screen");
+let mainGame = document.getElementsByClassName("main-game")[0];
+let buyChipsBlock = document.querySelector(".buy-chips-block");
+let newGame = document.querySelector("#new-game");
+let buyChips = document.querySelector("#buy-chips");
+let resetAmount = document.getElementById("reset-amount");
+let walletDisplay = document.getElementById("wallet-display");
+let walletBlock = document.getElementsByClassName("wallet-block")[0];
+
+let playersDrawBlock = document.getElementsByClassName("players-draw-block")[0];
+let dealersDrawBlock = document.getElementsByClassName("dealers-draw-block")[0];
+
+let placeBet = document.getElementById("place-bet");
+let setBet = document.getElementById("set-bet");
+let placedBet = document.querySelector("#placed-bet");
+let betAmount = 0;
+let clearBet = document.getElementById("clear-bet");
+
+let hit = document.getElementById("hit");
+let stay = document.getElementById("stay");
+let double = document.getElementById("double");
+
+let gameStatus = document.getElementsByClassName("game-status")[0];
+let aceCount = 0;
+
+let playersCards = [];
+let dealersCards = [];
+
+let playerScore = 0;
+let dealerScore = 0;
+
+let isFlipped = false;
+let dealerFlag = false;
+
+let bjCard = {};
+
+let gameCount = Number(localStorage.getItem("gc")) || 0;
+
+let playerWins =  Number(localStorage.getItem("pw")) || 0;
+let dealerWins = Number(localStorage.getItem("dw")) || 0;
+let pushGames = Number(localStorage.getItem("pg")) || 0;
+
+let tenValues = ["K", "Q", "J", "10"];
+
+let closeCashier = document.querySelector("#close-cashier");
+
+let moneyAmount = document.querySelectorAll(".dollar");
+
+let purchaseAmount = 0;
+let wallet = localStorage.getItem("wallet") || 0;
+
+let newStart = document.getElementById("new-start");
+
+let gcBlock = document.getElementsByClassName("games-count-block")[0];
+let pwBlock = document.getElementsByClassName("player-win-block")[0];
+let dwBlock = document.getElementsByClassName("dealer-win-block")[0];
+let pgBlock = document.getElementsByClassName("push-game-block")[0];
+
+ let playerPercentage = 0;
+ let dealerPercentage = 0;
+ let pushPercentage = 0;
+
+gameStats(gameCount,playerWins,dealerWins,pushGames);
+
+let playersTotal = 0;
+let dealersTotal = 0;
+
+let playersTotalH2 = document.getElementById("players-total");
+let dealersTotalH2 = document.getElementById("dealers-total");
+
+let playersTotalBlock = document.getElementsByClassName("players-total-block")[0];
+let dealersTotalBlock = document.getElementsByClassName("dealers-total-block")[0];
+
+let rebetAmount = 0;
+
+let doubleFlag = false;
+newStart.onclick = ()=>{
+    // window.location.reload();
+    resetGame();
+}
+
+if(wallet <=0){
+    localStorage.removeItem("wallet");
+}
+
+const buttons = [stay, hit, double];
+    let names = ["STAY","HIT","DOUBLE"]
+
+        buttons.forEach((button,i) => {
+        button.disabled = true;       
+});
+
+
+if(wallet){
+     buyChipsBlock.style.display = "none";
+            welcomeScreen.style.display = "none";
+            mainGame.style.display = "flex";
+
+            walletDisplay.textContent = `$${wallet}`;
+}
+
+function createDeck() {
+  const suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades'];
+  const ranks = ['2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K', 'A'];
+  const deck = [];
+
+  for (const suit of suits) {
+    for (const rank of ranks) {
+      let value = parseInt(rank);
+      if (['J', 'Q', 'K'].includes(rank)) value = 10;
+      if (rank === 'A') value = 11; // Default to 11; adjust to 1 during hand calculation if over 21
+
+      deck.push({ suit, rank, value });
+    }
+  }
+
+  return deck;
+}
+
+function shuffleDeck(deck) {
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+
+  return deck;
+}
+
+// Example usage
+const deck = createDeck();
+// shuffleDeck(deck);
+
+// console.log("Deck is - ",deck[12].value);
+
+ let deckStack  = [];
+ for (d = 0 ; d < 8 ; d++){
+        deckStack.push(...createDeck());
+    }
+
+shuffleDeck(deckStack);   
+
+newGame.onclick=()=>{
+    // welcomeScreen.style.display = "none";
+    buyChipsBlock.style.display = "flex";
+    purchaseChips();
+}
+
+closeCashier.addEventListener("click",()=>{
+    buyChipsBlock.style.display = "none";
+})
+
+
+function purchaseChips(){
+
+for( let i = 0; i< moneyAmount.length; i++){
+    moneyAmount[i].addEventListener("click",()=>{
+
+       
+        moneyAmount.forEach(div=>div.classList.remove("highlight"));
+        buyChips.disabled = false;
+        moneyAmount[i].classList.add("highlight");
+        purchaseAmount  += parseInt(moneyAmount[i].textContent.trim().slice(1));
+        // console.log("Purchase Amount is - ", purchaseAmount);
+             if(purchaseAmount>50000){
+                alert("You have purchased maximum amount allowed!");
+                purchaseAmount = 50000;
+             }
+
+        if(purchaseAmount>0){
+        buyChips.innerHTML = `BUY <h3 style='color:red; display:inline'>$${purchaseAmount}</h3> CHIPS`;
+        }else{
+            buyChips.innerHTML = `BUY CHIPS`;
+        }             
+
+    })
+}
+}
+
+      buyChips.onclick=()=>{    
+            wallet = purchaseAmount;
+            console.log("Type of Wallet is - ",typeof(wallet))
+            localStorage.setItem("wallet", wallet);        
+            walletDisplay.textContent = `$${purchaseAmount}`;
+            moneyAmount.forEach(div=>div.classList.remove("highlight"));
+            buyChips.disabled = true;
+            buyChips.innerHTML = `BUY CHIPS(Disabled)`;
+
+            buyChipsBlock.style.display = "none";
+            welcomeScreen.style.display = "none";
+            mainGame.style.display = "flex";
+
+            
+            bets.forEach(bb=>{
+                  const betValue = Number(bb.textContent.trim().slice(1));           
+                bb.disabled = betValue > wallet;           
+            })
+        }
+
+        resetAmount.onclick = ()=>{  
+            moneyAmount.forEach(div=>div.classList.remove("highlight"));
+            purchaseAmount = 0;
+            wallet = 0;   
+            buyChips.innerHTML = `BUY CHIPS`;
+            walletDisplay.textContent = "$0";
+            buyChips.style.disabled = false;
+        } 
+
+// function gameLogic(wallet){ 
+
+let bets = document.querySelectorAll(".select-bet");
+let maxBet = 5000;
+
+    for(let i = 0; i < bets.length; i++){      
+
+        bets[i].addEventListener("click",()=>{
+            placeBet.disabled = false;
+            gameStatus.textContent = "";
+
+
+            if(wallet>=20){                
+               betAmount += parseInt(bets[i].textContent.slice(1));                     
+            }else{
+                alert("Bank Balance Low!");
+                placeBet.disabled = true;
+                placeBet.textContent = "Recharge";
+                gameStatus.textContent = "You are out of Chips";
+                bets.forEach(bb=>bb.disabled=true);
+            }
+
+
+            if(betAmount <= maxBet){
+            placeBet.textContent = `Bet $${betAmount}`;
+            placeBet.style.backgroundColor = "black";
+            placeBet.style.color = "white";
+            placeBet.style.outline="4px solid red";
+            }else{
+                 bets.forEach(bb=>bb.disabled=true);
+                betAmount -= parseInt(bets[i].textContent.slice(1));
+                alert("Max Bet Reached!");
+                placeBet.textContent = `Bet $${betAmount}`;               
+            }            
+
+            placeBet.onclick = ()=>{
+                    const buttons = [stay, hit, double];
+                    buttons.forEach((button) => {
+                    button.disabled = true;                    
+                    button.classList.add("hold");
+                    });
+
+                placeBet.disabled = true;
+                if(betAmount){
+                placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount}</h2>`;
+                wallet -=  betAmount;
+                rebetAmount = betAmount;
+                walletDisplay.textContent = `$${wallet}`;
+
+                // if(wallet < betAmount){
+                //   double.disabled = true;
+                // }
+
+                drawPlayerCards();
+                let interval = setTimeout(()=>{
+                    drawDealerCards();
+                    clearInterval(interval);
+                },500)
+                
+             }else{
+                gameStatus.textContent = "Choose an amount to bet";
+             }
+            }
+
+        })
+    }
+
+
+let reBet = document.getElementById("rebet");
+
+reBet.addEventListener("click",()=>{
+  bets.forEach(bb=>bb.disabled=true);
+  console.log("REBET BUTTON FIRED");
+  console.log("Bet Amount", betAmount);
+  console.log("ReBet Amount", rebetAmount);
+  if(wallet>=20){                
+              //  betAmount += parseInt(bets[i].textContent.slice(1)); 
+              betAmount = rebetAmount;  
+               placeBet.textContent = `Bet $${betAmount}`;                   
+            }else{
+                alert("Bank Balance Low!");
+                placeBet.disabled = true;
+                placeBet.textContent = "Recharge";
+                gameStatus.textContent = "You are out of Chips";
+                bets.forEach(bb=>bb.disabled=true);
+            }
+
+            placeBet.disabled = false;
+})
+
+
+// }
+
+clearBet.addEventListener("click",()=>{
+    bets.forEach(bb=>bb.disabled=false);
+    placeBet.textContent = "Place Bet";
+    placeBet.style.backgroundColor = "transparent";
+    placeBet.style.color = "black";
+    placeBet.style.outline = "none";
+    betAmount = 0;
+})
+
+
+function drawPlayerCards() {
+  let playersCard1 = deckStack.pop();
+  let playersCard2 = deckStack.pop();  
+  // let playersCard1 = {suit:"Hearts", rank:"6",value:6};
+  // let playersCard2 = {suit:"Hearts", rank:"10",value:10};
+    // let playersCard2 = {suit:"Hearts", rank:"A",value:11};
+    // let playersCard2 = {suit:"Hearts",rank:"K",value:10};
+  playersCards.push(playersCard1,playersCard2);
+  
+  let i = 1;
+  let interval = setInterval(() => {
+    let card = document.createElement("div");
+    card.classList.add("card-specs");
+    if(playersCards[i-1].suit === "Hearts" || playersCards[i-1].suit === "Diamonds"){
+      card.style.color = "red";
+    }else{
+           card.style.color = "black";
+        }
+    card.innerHTML = `<h4>${playersCards[i - 1].suit}</h4><h1>${playersCards[i - 1].rank}</h1>`;
+    playersDrawBlock.appendChild(card);
+
+    playersTotal += playersCards[i-1].value;
+ 
+    let dealtCards = playersCards.slice(0, i);
+    let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount > 0) {
+      let baseTotal = playersTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));        
+      }
+
+      playersTotalH2.textContent = possibleTotals.join("/");
+    } else {
+      playersTotalH2.textContent = playersTotal;
+    }
+    
+    i++;
+
+    if (i > playersCards.length) {
+      clearInterval(interval);
+      playerScore = calculateHandScore(playersCards);
+
+    }
+  }, 1000);
+}
+
+
+
+
+
+
+     stay.addEventListener("click",()=>{
+        const buttons = [stay, hit, double];
+
+
+
+        buttons.forEach((button) => {
+        const icon = document.createElement("i");
+        icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
+
+        button.disabled = true;
+        button.innerHTML = "";
+        button.appendChild(icon);
+        button.classList.add("hold");
+        });
+
+        dealerTurn();
+
+     });
+
+
+
+     double.addEventListener("click",()=>{
+            playersTotal = 0;
+            doubleFlag =  true;
+            const buttons = [stay, hit, double];
+
+        buttons.forEach((button) => {
+        const icon = document.createElement("i");
+        icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
+
+        button.disabled = true;
+        button.innerHTML = "";
+        button.appendChild(icon);
+        button.classList.add("hold");
+
+        });
+
+        placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
+        wallet -= betAmount;
+        betAmount += betAmount;
+        walletDisplay.textContent = `$${wallet}`;
+
+        let nextCard = deckStack.pop();
+        // let nextCard = {suit:"Hearts", rank:"10",value:10};
+        playersCards.push(nextCard);
+        let card = document.createElement("div");
+        card.classList.add("card-specs");
+         if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+           card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+        card.innerHTML = `<h4>${playersCards[playersCards.length-1].suit}</h4><h1>${playersCards[playersCards.length-1].rank}</h1>`;
+        playersDrawBlock.appendChild(card);
+
+        playersCards.forEach((card,i)=>{
+        playersTotal += card.value;
+ 
+        let dealtCards = playersCards.slice(0, i+1);
+        let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+        if (aceCount > 0) {
+            let baseTotal = playersTotal - (aceCount * 10); // All Aces counted as 1
+            let possibleTotals = [];
+
+        for (let a = 0; a <= aceCount; a++) {
+            possibleTotals.push(baseTotal + (a * 10));
+        }
+
+        playersTotalH2.textContent = possibleTotals.join("/");
+        }else{
+        playersTotalH2.textContent = playersTotal;
+        }
+
+        })
+
+        playerScore = calculateHandScore(playersCards);
+        console.log("Double Block Player score is - ", playerScore)
+        dealerTurn();
+
+
+
+     })
+  
+
+     hit.addEventListener("click",()=>{
+        double.disabled = true;
+        playersTotal = 0;
+        let nextCard = deckStack.pop();
+        playersCards.push(nextCard);
+        let card = document.createElement("div");
+         if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+        card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+        card.classList.add("card-specs");
+        card.innerHTML = `<h4>${playersCards[playersCards.length-1].suit}</h4><h1>${playersCards[playersCards.length-1].rank}</h1>`;
+        playersDrawBlock.appendChild(card);
+
+        playersCards.forEach((card,i)=>{
+                playersTotal += card.value;
+ 
+    let dealtCards = playersCards.slice(0, i+1);
+    let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount > 0) {
+      let baseTotal = playersTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));
+      }
+
+      playersTotalH2.textContent = possibleTotals.join("/");
+    } else {
+      playersTotalH2.textContent = playersTotal;
+    }
+
+        })
+        playerScore = calculateHandScore(playersCards);
+        // console.log("Players Score after HIT - ",playerScore);
+
+    //     if(playerScore > 21){
+    //         gameStatus.textContent = "Player Busted, Good luck next time!";
+    //         placedBet.style.color = "red";
+    //         placedBet.style.border = "4px solid red";
+    //         walletDisplay.style.color = "red";
+    //         placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
+    //         playerScore = 0;
+    //         betAmount = 0;
+    
+    // // walletDisplay.textContent = `$${wallet}`;
+    // // localStorage.setItem("wallet", wallet);
+
+    // placeBet.textContent = "Place Bet";
+    // placeBet.style.backgroundColor = "white";
+    // placeBet.color = "black";
+    // placeBet.style.outline = "none";
+
+    //         let ddCards = dealersDrawBlock.querySelectorAll("div");
+    //     ddCards.forEach(div=>{
+    //     if(div.classList.contains("bjCard")){
+
+    //      div.style.display = "none";
+    //      let card = document.createElement("div");
+    //      card.classList.add("card-specs");
+    //      card.innerHTML = `<h4>${bjCard.suit}</h4><h1>${bjCard.rank}</h1>`;
+    //      dealersDrawBlock.appendChild(card);
+
+    //     }
+    //     })
+
+    //         const buttons = [stay, hit, double];
+    //         buttons.forEach((button) => {
+    //         const icon = document.createElement("i");
+    //         icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
+
+    //         button.disabled = true;
+    //         button.innerHTML = "";
+    //         button.appendChild(icon);
+    //         button.classList.add("hold");
+
+    //     });
+    //         return;
+    //     }
+
+        if(playerScore > 21){
+          // dealerTurn();
+          dealerLogic();
+        }
+
+     })
+
+function calculateHandScore(hand) {
+  let score = 0;
+  let aceCount = 0;
+if(dealerFlag){
+    dealerFlag = false;
+    let DC1 = hand[0].rank;
+    let DC2 = hand[1].rank;
+
+    if((DC1 === "A" && ["K", "Q", "J", "10"].includes(DC2) ) || (["K", "Q", "J", "10"].includes(DC1) && DC2 === "A")){
+        score = 21;
+    
+    }else{
+
+    for (const card of hand) {
+    if (card.rank === "A") {
+      score += 1;
+      aceCount += 1;
+    } else if (["K", "Q", "J", "10"].includes(card.rank)) {
+      score += 10;
+    } else {
+      score += Number(card.rank);
+    }
+  }
+}
+
+}else{
+
+  for (const card of hand) {
+    if (card.rank === "A") {
+      score += 11;
+      aceCount += 1;
+    } else if (["K", "Q", "J", "10"].includes(card.rank)) {
+      score += 10;
+    } else {
+      score += Number(card.rank);
+    }  
+ 
+  }
+
+   while (score > 21 && aceCount > 0) {
+    score -= 10;
+    aceCount -= 1;
+  }
+}    
+  return score;
+}
+
+   
+function drawDealerCards() {
+  let dealersCard1 = deckStack.pop();
+  let dealersCard2 = deckStack.pop();
+
+//   let dealersCard1 = {suit:"Hearts", rank:"A",value:11};
+//   let dealersCard2 = {suit:"Hearts", rank:"A",value:11};
+//   let dealersCard2 = {suit:"Hearts",rank:"K",value:10};
+
+  bjCard = dealersCard2;
+  dealersCards.push(dealersCard1, dealersCard2);
+
+  let j = 1;
+  let interval = setInterval(() => {
+    let card = document.createElement("div");
+    card.classList.add("card-specs");
+    if(dealersCards[j-1].suit === "Hearts" || dealersCards[j-1].suit === "Diamonds"){
+      card.style.color = "red";
+    }else{
+           card.style.color = "black";
+        }
+
+    if (j === 2) {
+      card.classList.add("bjCard");
+      card.innerHTML = `<h4 style="color:black !important">Black</h4><h4 style="color:black !important">Jack</h4>`;
+    } else {
+      card.innerHTML = `<h4>${dealersCards[j - 1].suit}</h4><h1>${dealersCards[j - 1].rank}</h1>`;
+    }
+    dealersDrawBlock.appendChild(card);
+
+    if(j===1){
+
+    dealersTotal += dealersCards[j-1].value;
+ 
+    let dealtCards = dealersCards.slice(0, j);
+    let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount === 1) {
+      let baseTotal = dealersTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+       
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));
+    }    
+
+      dealersTotalH2.textContent = possibleTotals.join("/");
+    } else {
+      dealersTotalH2.textContent = dealersTotal;
+    }
+}
+
+
+    j++;
+
+    if (j > dealersCards.length) {
+      clearInterval(interval);
+
+      const buttons = [stay, hit, double];
+                    buttons.forEach((button) => {
+                    button.disabled = false;                    
+                    button.classList.remove("hold");
+                    });
+
+      if(wallet < betAmount){
+        double.disabled = true;
+      }              
+    }
+  }, 1000);
+
+ 
+}
+let counter = 0;
+
+
+function dealerTurn(){
+
+    
+    if(!isFlipped){
+    dealersTotal = 0;
+    let ddCards = dealersDrawBlock.querySelectorAll("div");
+    ddCards.forEach(div=>{
+        if(div.classList.contains("bjCard")){
+
+         div.style.display = "none";
+         let card = document.createElement("div");
+        //  card.classList.add("card-specs");
+            card.id = "dummy-card"
+         if(bjCard.suit === "Hearts" || bjCard.suit === "Diamonds"){
+          card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+         card.innerHTML = `<h4>${bjCard.suit}</h4><h1>${bjCard.rank}</h1>`;
+         dealersDrawBlock.appendChild(card);
+         isFlipped = true;
+        }
+    })
+}  
+    // 1. Calculate the raw total and count Aces
+    let aceCount = 0;
+    dealersTotal = 0;
+
+    // console.log("Dealers Cards length is - ",dealersCards.length);
+    dealersCards.forEach(card => {
+      dealersTotal += card.value;
+      if (card.rank === "A") {
+        aceCount++;
+      }
+    });
+
+     let baseTotal = dealersTotal - (aceCount * 10);
+    
+
+ if (aceCount > 0 && dealersCards.length === 2) {
+    // 2-card hand with at least one Ace (e.g., A+7 -> 8/18, A+A -> 2/12)
+    dealersTotal = baseTotal + 10;
+    dealersTotalH2.textContent = `${baseTotal}/${dealersTotal}`;
+  } else {
+    // 3+ cards (any number of Aces = 1) or no Aces at all
+    dealersTotal = baseTotal;
+    dealersTotalH2.textContent = dealersTotal;
+  }
+
+  // 3. Calculate official hand score and decide whether to hit or stand
+  dealerFlag = aceCount > 0;
+  dealerScore = calculateHandScore(dealersCards);
+
+
+
+
+let dealerAce = dealersCards.some(card => card.rank === "A");
+
+if(dealerAce){
+    dealerFlag = true;
+    dealerScore = calculateHandScore(dealersCards);
+}else{
+    dealerScore = calculateHandScore(dealersCards);
+}
+
+//    console.log("Dealers Score is - ",dealerScore);
+   if(dealerScore < 17){
+        counter++;
+        let interval = setTimeout(()=>{
+        let nextCard = deckStack.pop();
+        dealersCards.push(nextCard);
+
+        
+        let card = document.createElement("div");
+        if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+          card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+        card.classList.add("card-specs");
+        card.innerHTML = `<h4>${nextCard.suit}</h4><h1>${nextCard.rank}</h1>`;
+
+
+        dealersDrawBlock.appendChild(card);
+        // clearInterval(interval);
+        
+        dealerScore = calculateHandScore(dealersCards);
+
+        dealerTurn();
+
+         clearInterval(interval);
+
+        },1000)
+
+   } else{
+         setTimeout(()=>{dealerLogic()},counter*500);
+          // dealerLogic();
+        }
+}
+
+
+
+function dealerLogic() {
+    counter = 0;
+    gameCount = Number(gameCount);
+    playerWins = Number(playerWins);
+    dealerWins = Number(dealerWins);
+    pushGames = Number(pushGames);
+    gameCount += 1;
+    localStorage.setItem("gc",gameCount);
+    let playerBJ = playersCards.length === 2 && playerScore === 21;
+    let dealerBJ = dealersCards.length === 2 && dealerScore === 21;
+
+
+    if (playerBJ && dealerBJ) {
+        gameStatus.textContent = "It's a BlackJack PUSH!";
+        pushGames += 1;
+        localStorage.setItem("pg",pushGames);
+        placedBet.textContent = "PUSH";
+        placedBet.style.color = "orange";
+        placedBet.style.border = "4px solid orange";
+        walletBlock.style.backgroundColor = "orange";
+        wallet += betAmount; // Refund original bet
+    } else if(dealerBJ){
+      gameStatus.textContent = "Dealer WINS with BlackJack!";
+        dealerWins += 1;
+        localStorage.setItem("dw",dealerWins);
+        placedBet.style.color = "red";
+        placedBet.style.border = "4px solid red";
+        walletBlock.style.backgroundColor = "red";
+        placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
+        // wallet += betAmount * 2.5; // Original bet + 3:2 payout
+
+    }else if (playerBJ) {
+        gameStatus.textContent = "Player WINS with BlackJack!";
+        playerWins += 1;
+        localStorage.setItem("pw",playerWins);
+        placedBet.style.color = "green";
+        placedBet.style.border = "4px solid green";
+        walletBlock.style.backgroundColor = "green";
+        placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${betAmount*1.5}</h2>`;
+        wallet += betAmount * 2.5; // Original bet + 3:2 payout
+     } else if(playerScore > 21){
+       gameStatus.textContent = "Player Busted, Dealer WINS!";
+        dealerWins += 1;
+        localStorage.setItem("dw",dealerWins);
+        placedBet.style.color = "red";
+        placedBet.style.border = "4px solid red";
+        walletBlock.style.backgroundColor = "red";
+        placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
+     } 
+       
+     else if (dealerScore > 21) {
+        gameStatus.textContent = "Dealer Busted, Player WINS!";
+        playerWins += 1;
+        localStorage.setItem("pw",playerWins);
+        placedBet.style.color = "green";
+        placedBet.style.border = "4px solid green";
+        walletBlock.style.backgroundColor = "green";
+        placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${betAmount}</h2>`;
+       
+        wallet += betAmount * 2; 
+        // Original bet + 1:1 payout
+    } else if (playerScore > dealerScore) {
+        gameStatus.textContent = "Player Wins!";
+        placedBet.style.color = "green";
+        placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${betAmount}</h2>`;
+        placedBet.style.border = "4px solid green";
+        walletBlock.style.backgroundColor = "green";
+        playerWins += 1;
+        localStorage.setItem("pw",playerWins);
+         
+        wallet += betAmount * 2; 
+        
+    } else if (dealerScore > playerScore) {
+        gameStatus.textContent = "Dealer Wins!";
+        dealerWins += 1;
+        placedBet.style.color = "red";
+        placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
+        placedBet.style.border = "4px solid red";
+        walletBlock.style.backgroundColor = "red";
+        localStorage.setItem("dw",dealerWins);
+        // Bet was already deducted when placed
+    } else {
+        gameStatus.textContent = "It's a PUSH!";
+        pushGames += 1;
+        placedBet.textContent = "PUSH";
+        placedBet.style.color = "orange";
+        placedBet.style.border = "4px solid orange";
+        walletBlock.style.backgroundColor = "orange";
+        localStorage.setItem("pg",pushGames);
+        wallet += betAmount; // Refund original bet
+    }
+
+    walletDisplay.textContent = `$${wallet}`;
+    localStorage.setItem("wallet", wallet);
+
+    placeBet.textContent = "Click New Game";
+    placeBet.style.backgroundColor = "white";
+    placeBet.style.color = "black";
+    placeBet.style.outline = "none";
+    placeBet.disabled = true;
+
+    gameStats(gameCount,playerWins,dealerWins,pushGames);
+    doubleFlag = false;
+
+    bets.forEach(bb=>bb.disabled=true);
+    reBet.disabled = true;
+    clearBet.disabled = true;
+
+  const buttons = [stay, hit, double];
+
+        buttons.forEach((button) => {
+        const icon = document.createElement("i");
+        icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
+
+        button.disabled = true;
+        button.innerHTML = "";
+        button.appendChild(icon);
+        button.classList.add("hold");
+        });
+}
+
+
+
+function resetGame(){
+
+    clearBet.disabled = false;
+    placeBet.disabled = false;
+    walletBlock.style.backgroundColor = "black";
+    
+    playerScore = 0;
+    dealerScore = 0;
+    playersCards = [];
+    dealersCards = [];
+
+    reBet.disabled = false;
+    rebetAmount = betAmount;
+    betAmount = 0;
+
+    deckStack = [];
+     for (d = 0 ; d < 8 ; d++){
+        deckStack.push(...shuffleDeck(deck));
+    }
+
+    dealersDrawBlock.replaceChildren(dealersTotalBlock);
+    playersDrawBlock.replaceChildren(playersTotalBlock);
+
+    // dealersTotalBlock.innerHTML = `<h4>Dealers Total</h4><h2>-</h2>`;
+    // playersTotalBlock.innerHTML = `<h4>Players Total</h4><h2>-</h2>`;
+    playersTotal = 0;
+    dealersTotal = 0;
+    dealersTotalH2.textContent = "-";
+    playersTotalH2.textContent = "-";
+
+    placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">-</h2>`;
+    placedBet.style.color = "white";
+    placedBet.style.border = "4px solid white";
+    walletDisplay.style.color = "white";
+
+    const buttons = [stay, hit, double];
+    let names = ["STAY","HIT","DOUBLE"]
+
+        buttons.forEach((button,i) => {
+         button.innerHTML = "";
+
+        button.disabled = true;
+        button.textContent = names[i];
+        button.classList.add("hold");
+        
+        });
+
+        gameStatus.textContent = "";
+        placeBet.textContent = "Place Bet";
+        // placedBet.textContent = "";
+        placeBet.style.backgroundColor ="white";
+        placeBet.style.outline = "none";
+        placeBet.style.color = "black";
+        isFlipped = false;
+        betAmount = 0;   
+        
+        let bets = document.querySelectorAll(".select-bet");
+
+        if(wallet < 20){
+            bets.forEach(bb=>{      
+                bb.disabled = true;                
+            })
+
+             let res = confirm("Out of Chips, Do you want buy more?");
+                if(res){
+                    buyChipsBlock.style.display = "flex";
+                } 
+        }
+        if(wallet >= 20){
+         bets.forEach(bb=>{
+                  const betValue = Number(bb.textContent.trim().slice(1));           
+                bb.disabled = betValue > wallet;           
+            })
+        }
+}
+
+
+function gameStats(gameCount, playerWins, dealerWins, pushGames){
+
+    // let gcStat = document.getElementById("gcStat");
+    // let pwStat = document.getElementById("pwStat");
+    // let pwpStat = document.getElementById("pwpStat");
+    // let dwStat = document.getElementById("dwStat");
+    // let dwpStat = document.getElementById("dwpStat");
+    // let pgStat = document.getElementById("pgStat");
+    // let pgpStat = document.getElementById("pgpStat");
+    if(gameCount > 0){
+     playerPercentage = ((playerWins/gameCount)*100).toFixed(2);
+     dealerPercentage = ((dealerWins/gameCount)*100).toFixed(2);
+     pushPercentage = ((pushGames/gameCount)*100).toFixed(2);
+    } else{
+        playerPercentage = 0;
+        dealerPercentage = 0;
+        pushPercentage = 0;
+    }
+
+    //  console.log("Player %", playerPercentage);
+    //  console.log("Dealer %", dealerPercentage);
+    //  console.log("Push %", pushPercentage);
+
+    gcBlock.innerHTML = `<h2>Games Played</h2><h2 id="gcStat">${gameCount}</h2>`;
+    pwBlock.innerHTML = `<h2>Players Wins</h2><h2 id="pwStat">${playerWins}</h2><h4 id="pwpStat">Win Percentage - ${playerPercentage}</h4>`;
+    dwBlock.innerHTML = `<h2>Dealers Wins</h2><h2 id="dwStat">${dealerWins}</h2><h4 id="dwpStat">Win Percentage - ${dealerPercentage}</h4>`;
+    pgBlock.innerHTML = `<h2>Pushed Games</h2><h2 id="pgStat">${pushGames}</h2><h4 id="pgpStat">Win Percentage - ${pushPercentage}</h4>`;
+    
+    // console.log("Game Count - ",gameCount);
+    // console.log("Player Wins - ",playerWins);
+    // console.log("Dealers Wins - ",dealerWins);
+    // console.log("Push Games - ",pushGames);
+
+}
+
+
+function resetStats(){
+    localStorage.removeItem("gc");
+    localStorage.removeItem("pw");
+    localStorage.removeItem("dw");
+    localStorage.removeItem("pg");
+}
+
+
+// resetStats();

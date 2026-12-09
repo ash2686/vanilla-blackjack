@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BlackJack</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="/assets/poker.png">
+    <script src="https://kit.fontawesome.com/807d2e2951.js" crossorigin="anonymous"></script>
+</head>
+<body>
+      <div class="main-container">
+
+        <button id="new-start">New Game</button>
+        
+         <div class="wallet-block"><p>BALANCE</p><h4 id="wallet-display">$0</h4></div>
+
+         <!-- ************************************ WELCOME SCREEN ************************************* -->
+        <div class="welcome-screen">
+            <div class="welcome-text">
+            <h1>Welcome</h1>
+            <h3>to</h3>
+            <h1>Vanilla BlackJack Game</h1>
+            </div>
+            <div class="welcome-button-block">
+            <button id="new-game">New Game</button>
+            </div>
+        </div>
+
+       <!-- *************************************** BUY CHIPS BLOCK ******************************************* -->
+       
+        <div class="buy-chips-block">
+            <i id= "close-cashier" class="fa-solid fa-circle-xmark"></i>
+            <div class="amount-block">
+                <h2>Enter the AMOUNT, to buy CHIPS</h2>
+                <div class="money-block">
+                    <div class="dollar dollar-100">$100</div>
+                    <div class="dollar dollar-500">$500</div>
+                    <div class="dollar dollar-1000">$1000</div>
+                    <div class="dollar dollar-2000">$2000</div>
+                    <div class="dollar dollar-5000">$5000</div>
+                    <div class="dollar dollar-10000">$10000</div>
+                </div>
+
+                <div class="buy-button-block">
+                    <button id="buy-chips">BUY CHIPS</button>
+                    <button id="reset-amount">RESET AMOUNT</button>
+                </div>
+            </div>            
+
+        </div>
+
+        <!-- ************************************ MAIN GAME ************************************************************* -->
+
+
+        <div class="main-game">
+            <div class="stats">
+                <div class="games-count-block stats-block"><h4>Games Played</h4><h4 id="gcStat">10</h4></div>
+                <div class="dealer-win-block stats-block"><h4>Dealer Wins</h4><h4 id="dwStat">Games - 4</h4><h4 id="dwpStat">Win Percentage - 40%</h4></div>
+                <div class="player-win-block stats-block"><h4>Player Wins</h4><h4 id="pwStat">Games - 4</h4><h4 id="pwpStat">Win Percentage - 40%</h4></div>
+                <div class="push-game-block stats-block"><h4>Push Games</h4><h4 id = pgStat>Games - 2</h4><h4 id="pgpStat">Win Percentage - 20%</h4></div>
+            </div>
+            <h1 class="game-status"></h1>
+            <div class="dealers-block">
+                <div class="dealers-draw-block">
+                      <div class="dealers-total-block">
+                        <h4>Dealers Total</h4>
+                        <h2 id="dealers-total">-</h2>
+                      </div>
+                </div>
+                <div class="cards-deck"><h5 style="text-decoration: underline;">Vanilla</h5><h1 style="text-decoration: overline;">BLACKJACK</h1></div>
+
+            </div>
+
+            <div class="players-block">
+
+                <div class="players-draw-block">
+                    <!-- <div id="dummy-card"></div> -->
+                    <div class="players-total-block">
+                     <h4>Players Total</h4>
+                        <h2 id="players-total">-</h2>
+                    </div>
+                </div>
+
+                <button id="clear-bet">Clear <br>Bet</button>
+
+                <div id="placed-bet">
+                    <!-- <h2>Players Bet $$</h2>
+                    <h2 id="set-bet">1000</h2> -->
+                </div>
+                <!-- <div id="bet-pairs"></div> -->
+
+                <div class="players-controls-block">
+                        <!-- <i class="fa-solid fa-ban"></i> -->
+                       <button id="stay" class="players-controls player-controls-stay">STAY</button>
+                       <button id="hit" class="players-controls player-controls-hit">HIT</button>
+                       <button id="double" class="players-controls player-controls-double">DOUBLE</button>
+                </div>
+
+                <div class="betting-block">
+                    <button id="rebet">ReBet</button>
+                    <button class="select-bet">$20</button>
+                    <button class="select-bet">$50</button>
+                    <button class="select-bet">$100</button>
+                    <button id="place-bet">Place Bet</button>
+                    <button class="select-bet">$200</button>
+                    <button class="select-bet">$500</button>
+                    <button class="select-bet">$1000</button>
+                </div>
+                    <!-- <button id="place-bett">Place Bet</button> -->
+            </div>
+
+        </div>
+
+
+
+
+
+      </div>
+
+ 
+<script src="script.js"></script>
+</body>
+</html>
