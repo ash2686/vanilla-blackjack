@@ -123,7 +123,7 @@ gameSound.onclick=()=>{
             draw.volume = sound;
          buttonPress.volume = sound;
          lockBet.volume = sound;
-         newSound.volume = 0;
+         newSound.volume = sound;
          gameOver.volume = sound;
          pushGame.volume = sound;
          playerVictory.volume = sound;
@@ -146,7 +146,7 @@ newStart.onclick = ()=>{
     resetGame();
 }
 
-if(wallet <=0){
+if(wallet < 20){
     localStorage.removeItem("wallet");
 }
 
@@ -329,7 +329,11 @@ let maxBet = 10000;
                 placeBet.textContent = `Bet $${betAmount}`;               
             }            
 
-            placeBet.onclick = ()=>{
+
+
+
+  placeBet.onclick = ()=>{
+                    newStart.disabled = true;
                     lockBet.play();
                     lockBet.currentTime = 0;
                     const buttons = [stay, hit, double];
@@ -339,15 +343,12 @@ let maxBet = 10000;
                     });
 
                 placeBet.disabled = true;
+            
                 if(betAmount){
                 placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount}</h2>`;
                 wallet -=  betAmount;
                 rebetAmount = betAmount;
                 walletDisplay.textContent = `$${wallet}`;
-
-                // if(wallet < betAmount){
-                //   double.disabled = true;
-                // }
 
                 drawPlayerCards();
                 let interval = setTimeout(()=>{
@@ -934,8 +935,8 @@ function dealerLogic() {
         pushGames += 1;
         localStorage.setItem("pg",pushGames);
         placedBet.textContent = "PUSH";
-        placedBet.style.color = "orange";
-        placedBet.style.border = "4px solid orange";
+        placedBet.style.backgroundColor = "orange";
+        // placedBet.style.border = "4px solid orange";
         walletBlock.style.backgroundColor = "orange";
         mainGame.style.backgroundColor = "orange";
         wallet += betAmount; // Refund original bet
@@ -945,8 +946,8 @@ function dealerLogic() {
         gameStatus.textContent = "Dealer WINS with BlackJack!";
         dealerWins += 1;
         localStorage.setItem("dw",dealerWins);
-        placedBet.style.color = "red";
-        placedBet.style.border = "4px solid red";
+        placedBet.style.backgroundColor = "red";
+        // placedBet.style.border = "4px solid red";
         walletBlock.style.backgroundColor = "red";
         mainGame.style.backgroundColor = "red";
         placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
@@ -958,8 +959,8 @@ function dealerLogic() {
         gameStatus.textContent = "Player WINS with BlackJack!";
         playerWins += 1;
         localStorage.setItem("pw",playerWins);
-        placedBet.style.color = "green";
-        placedBet.style.border = "4px solid green";
+        placedBet.style.backgroundColor = "green";
+        // placedBet.style.border = "4px solid green";
         walletBlock.style.backgroundColor = "green";
         mainGame.style.backgroundColor = "green";
         placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${betAmount*1.5}</h2>`;
@@ -970,8 +971,8 @@ function dealerLogic() {
         gameStatus.textContent = "Player Busted, Dealer WINS!";
         dealerWins += 1;
         localStorage.setItem("dw",dealerWins);
-        placedBet.style.color = "red";
-        placedBet.style.border = "4px solid red";
+        placedBet.style.backgroundColor = "red";
+        // placedBet.style.border = "4px solid red";
         walletBlock.style.backgroundColor = "red";
         mainGame.style.backgroundColor = "red";
         placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
@@ -983,8 +984,8 @@ function dealerLogic() {
         gameStatus.textContent = "Dealer Busted, Player WINS!";
         playerWins += 1;
         localStorage.setItem("pw",playerWins);
-        placedBet.style.color = "green";
-        placedBet.style.border = "4px solid green";
+        placedBet.style.backgroundColor = "green";
+        // placedBet.style.border = "4px solid green";
         walletBlock.style.backgroundColor = "green";
         mainGame.style.backgroundColor = "green";
         placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${betAmount}</h2>`;
@@ -995,9 +996,9 @@ function dealerLogic() {
         playerVictory.play();
         playerVictory.currentTime= 0;
         gameStatus.textContent = "Player Wins!";
-        placedBet.style.color = "green";
+        placedBet.style.backgroundColor = "green";
         placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${betAmount}</h2>`;
-        placedBet.style.border = "4px solid green";
+        // placedBet.style.border = "4px solid green";
         walletBlock.style.backgroundColor = "green";
         mainGame.style.backgroundColor = "green";
         playerWins += 1;
@@ -1010,9 +1011,9 @@ function dealerLogic() {
         dealerVictory.currentTime = 0;
         gameStatus.textContent = "Dealer Wins!";
         dealerWins += 1;
-        placedBet.style.color = "red";
+        placedBet.style.backgroundColor = "red";
         placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
-        placedBet.style.border = "4px solid red";
+        // placedBet.style.border = "4px solid red";
         walletBlock.style.backgroundColor = "red";
         mainGame.style.backgroundColor = "red";
         localStorage.setItem("dw",dealerWins);
@@ -1023,8 +1024,8 @@ function dealerLogic() {
         gameStatus.textContent = "It's a PUSH!";
         pushGames += 1;
         placedBet.textContent = "PUSH";
-        placedBet.style.color = "orange";
-        placedBet.style.border = "4px solid orange";
+        placedBet.style.backgroundColor = "orange";
+        // placedBet.style.border = "4px solid orange";
         walletBlock.style.backgroundColor = "orange";
         mainGame.style.backgroundColor = "orange";
         localStorage.setItem("pg",pushGames);
@@ -1040,17 +1041,17 @@ function dealerLogic() {
     }
 
     placeBet.textContent = "Click New Game";
-    placeBet.style.backgroundColor = "white";
-    placeBet.style.color = "black";
+    placeBet.style.backgroundColor = "transparent";
+    // placeBet.style.color = "black";
     placeBet.style.outline = "none";
     placeBet.disabled = true;
 
     gameStats(gameCount,playerWins,dealerWins,pushGames);
     doubleFlag = false;
-
     bets.forEach(bb=>bb.disabled=true);
     reBet.disabled = true;
     clearBet.disabled = true;
+    newStart.disabled = false;
 
   const buttons = [stay, hit, double];
 
@@ -1073,7 +1074,7 @@ function resetGame(){
 
     clearBet.disabled = false;
     placeBet.disabled = false;
-    walletBlock.style.backgroundColor = "black";
+    // walletBlock.style.backgroundColor = "black";
     
     playerScore = 0;
     dealerScore = 0;
@@ -1100,9 +1101,11 @@ function resetGame(){
     playersTotalH2.textContent = "-";
 
     placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">-</h2>`;
-    placedBet.style.color = "white";
-    placedBet.style.border = "4px solid white";
-    walletDisplay.style.color = "white";
+    placedBet.style.color = "black";
+    placedBet.style.border = "1px solid black";
+    placedBet.style.backgroundColor = "white";
+    walletBlock.style.color = "black";
+    walletBlock.style.backgroundColor = "white"
 
     const buttons = [stay, hit, double];
     let names = ["STAY","HIT","DOUBLE"]
@@ -1119,8 +1122,8 @@ function resetGame(){
         gameStatus.textContent = "";
         placeBet.textContent = "Place Bet";
         // placedBet.textContent = "";
-        placeBet.style.backgroundColor ="white";
-        placeBet.style.outline = "none";
+        // placeBet.style.backgroundColor ="white";
+        // placeBet.style.border = "4px solid black";
         placeBet.style.color = "black";
         isFlipped = false;
         betAmount = 0;   
