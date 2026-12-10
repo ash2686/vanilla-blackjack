@@ -622,7 +622,7 @@ button{
 
 
 button:active{
-    transform: translate(2%,2%) !important;
+    /* transform: translate(2%,2%) !important; */
     box-shadow: none !important;
 }
 

@@ -116,24 +116,7 @@
 
 
 
-        <div id="VC">Total visits: loading…</div>
-      </div>
-
-
-<script>
-  fetch("https://counterapi.com/api/ash2686.github.io/view/vanilla-blackjack")
-    .then(response => response.json())
-    .then(data => {
-      document.getElementById("visit-count").textContent =
-        `Total visits: ${data.value}`;
-    })
-    .catch(() => {
-      document.getElementById("visit-count").textContent =
-        "Visit count unavailable";
-    });
-</script>      
-      
-<script src="https://counterapi.com/c.js?ns=ash2686.github.io" async></script>
+      </div>      
 <script src="script.js"></script>
 </body>
 </html>

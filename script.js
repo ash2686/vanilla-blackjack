@@ -1052,6 +1052,7 @@ function dealerLogic() {
     reBet.disabled = true;
     clearBet.disabled = true;
     newStart.disabled = false;
+    newStart.style.backgroundColor = "transparent";
 
   const buttons = [stay, hit, double];
 
