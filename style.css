@@ -365,7 +365,7 @@ button{
     position: relative;
 }
 
-#place-bett{
+/* #place-bett{
     position: absolute;
     bottom: 5%;
     left: 50%;
@@ -374,7 +374,7 @@ button{
     cursor: pointer;
     box-shadow: 2px 2px 2px 2px black;
 
-}
+} */
 
 .betting-block{
     position: absolute;
@@ -406,9 +406,24 @@ button{
 
 }
 
+.RB{
+    position: absolute;
+    top: 4%;
+    right: 3%;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid black;
+    border-radius: 50%;
+    font-size: .5rem;
+    font-weight: bolder;
+}
+
+
+
 #rebet:hover{
     background-color: black;
     color: white;
+    /* border: 1px solid white; */
 }
 
 
@@ -441,10 +456,28 @@ button{
     cursor: pointer;
     font-weight: bolder;
     font-size: 1rem;
-        box-shadow: 2px 2px 2px 2px black;
-
-    /* margin: 0 1rem; */
+    box-shadow: 2px 2px 2px 2px black;
+    position: relative;
 }
+
+.PB,.NG{
+    position: absolute;
+    top: 2%;
+    right: 2%;
+    border: 1px solid black;
+    width: 2.4rem;
+    height: 1rem;
+    font-size: .7rem;
+    border-radius: 2px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.NG{
+    right: 4%;
+}
+      
 
 #placed-bet{
     position: absolute;
@@ -507,7 +540,7 @@ button{
 .cards-deck{
     position: absolute;
     width: 50%;
-    height: 8rem;
+    height: 10rem;
     border-radius: 5px;
     /* border: 1px solid black; */
     top: 0%;
@@ -687,11 +720,24 @@ button:active{
     transition: all .5s ease-in-out;
     cursor: pointer;
     box-shadow: 2px 2px 2px 2px black;
+    position: relative;
 }
 
+.KS{
+    position: absolute;
+    top: 4%;
+    right: 3%;
+    width: 1.2rem;
+    height: 1.2rem;
+    border: 1px solid black;
+    border-radius: 50%;
+    font-size: .7rem;
+    font-weight: bolder;
+}
 .players-controls-block button:hover{
     background-color: black;
     color: white;
+    /* border: 1px solid white; */
 }
 
 .players-controls-block button.hold:hover{

@@ -157,6 +157,15 @@ const buttons = [stay, hit, double];
         button.disabled = true;       
 });
 
+document.addEventListener('keydown', function(event) {
+  if (event.code === 'Space') {
+    // Optional: prevents the page from scrolling down
+    event.preventDefault(); 
+    
+    resetGame();
+  }
+});
+
 
 if(wallet){
      buyChipsBlock.style.display = "none";
@@ -328,12 +337,56 @@ let maxBet = 10000;
                 alert("Max Bet Reached!");
                 placeBet.textContent = `Bet $${betAmount}`;               
             }            
+        })
+    }
+
+ placeBet.onclick = ()=>{
+            //         newStart.disabled = true;
+            //         lockBet.play();
+            //         lockBet.currentTime = 0;
+            //         const buttons = [stay, hit, double];
+            //         buttons.forEach((button) => {
+            //         button.disabled = true;                    
+            //         button.classList.add("hold");
+            //         });
+
+            //     placeBet.disabled = true;
+            
+            //     if(betAmount){
+            //     placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount}</h2>`;
+            //     wallet -=  betAmount;
+            //     rebetAmount = betAmount;
+            //     walletDisplay.textContent = `$${wallet}`;
+
+            //     drawPlayerCards();
+            //     let interval = setTimeout(()=>{
+            //         drawDealerCards();
+            //         clearInterval(interval);
+            //     },500)
+                
+            //  }else{
+            //     gameStatus.textContent = "Choose an amount to bet";
+            //  }
+
+            betPlaced();
+}    
 
 
+document.addEventListener("keydown",(event)=>{
+
+   if (event.key === 'Enter') {
+    // Prevents default behavior (like submitting a form and refreshing the page)
+    event.preventDefault(); 
+    
+    // Call your function here
+    betPlaced();
+  }
+
+})
 
 
-  placeBet.onclick = ()=>{
-                    newStart.disabled = true;
+function betPlaced(){
+             newStart.disabled = true;
                     lockBet.play();
                     lockBet.currentTime = 0;
                     const buttons = [stay, hit, double];
@@ -359,16 +412,57 @@ let maxBet = 10000;
              }else{
                 gameStatus.textContent = "Choose an amount to bet";
              }
-            }
 
-        })
-    }
-
+} 
 
 let reBet = document.getElementById("rebet");
 
 reBet.addEventListener("click",()=>{
-  gameCount.textContent = "";
+  // gameCount.textContent = "";
+  // if(doubleBet){
+  //   rebetAmount = Math.round(rebetAmount/2);
+  // }
+
+  // if(rebetAmount > wallet){
+  //   alert("You dont have enought money to rebet");
+  //   return;
+  // }
+  // bets.forEach(bb=>bb.disabled=true);
+  // console.log("REBET BUTTON FIRED");
+  // console.log("Bet Amount", betAmount);
+  // console.log("ReBet Amount", rebetAmount);
+  // if(wallet>=20){                
+  //             //  betAmount += parseInt(bets[i].textContent.slice(1)); 
+  //             betAmount = rebetAmount;  
+  //              placeBet.textContent = `Bet $${betAmount}`;                   
+  //           }else{
+  //               alert("Bank Balance Low!");
+  //               placeBet.disabled = true;
+  //               placeBet.textContent = "Recharge";
+  //               gameStatus.textContent = "You are out of Chips";
+  //               bets.forEach(bb=>bb.disabled=true);
+  //           }
+
+  //           placeBet.disabled = false;
+  //           doubleBet = false;
+
+  reGame();
+})
+
+document.addEventListener('keydown', function(event) {
+  if (event.key.toLowerCase() === "r") {
+    reGame();
+    // Optional: prevents the page from scrolling down
+    event.preventDefault(); 
+    
+  }
+});
+
+
+
+function reGame(){
+
+   gameCount.textContent = "";
   if(doubleBet){
     rebetAmount = Math.round(rebetAmount/2);
   }
@@ -395,7 +489,10 @@ reBet.addEventListener("click",()=>{
 
             placeBet.disabled = false;
             doubleBet = false;
-})
+
+
+  
+}
 
 
 // }
@@ -492,7 +589,39 @@ function drawPlayerCards() {
 
 
      stay.addEventListener("click",()=>{
-        buttonPress.play();
+        // buttonPress.play();
+        // buttonPress.currentTime = 0;
+        // const buttons = [stay, hit, double];
+
+
+
+        // buttons.forEach((button) => {
+        // const icon = document.createElement("i");
+        // icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
+
+        // button.disabled = true;
+        // button.innerHTML = "";
+        // button.appendChild(icon);
+        // button.classList.add("hold");
+        // });
+
+        // dealerTurn();
+
+        stayTable();
+
+     });
+
+
+     document.addEventListener("keydown",(e)=>{
+      if (event.key.toLowerCase() === "s") {
+        stayTable();
+      }
+     })
+
+
+     function stayTable(){
+
+            buttonPress.play();
         buttonPress.currentTime = 0;
         const buttons = [stay, hit, double];
 
@@ -510,11 +639,21 @@ function drawPlayerCards() {
 
         dealerTurn();
 
-     });
+     }
 
 
 
-     double.addEventListener("click",()=>{
+     double.addEventListener("click",()=>{      
+        doubleTable();
+     })
+
+     document.addEventListener("keydown",()=>{
+       if (event.key.toLowerCase() === "d") {
+        doubleTable();
+      }
+     })
+
+     function doubleTable(){
         buttonPress.play();
         buttonPress.currentTime = 0;
             playersTotal = 0;
@@ -576,13 +715,21 @@ function drawPlayerCards() {
         console.log("Double Block Player score is - ", playerScore)
         dealerTurn();
 
-
-
-     })
+     }
   
 
      hit.addEventListener("click",()=>{
-        buttonPress.play();
+      hitTable();
+      })
+
+      document.addEventListener("keydown",(event)=>{
+         if (event.key.toLowerCase() === "h") {
+          hitTable();
+         }
+      })
+
+     function hitTable(){
+      buttonPress.play();
         buttonPress.currentTime = 0;
         double.disabled = true;
         playersTotal = 0;
@@ -624,58 +771,13 @@ function drawPlayerCards() {
 
         })
         playerScore = calculateHandScore(playersCards);
-        // console.log("Players Score after HIT - ",playerScore);
-
-    //     if(playerScore > 21){
-    //         gameStatus.textContent = "Player Busted, Good luck next time!";
-    //         placedBet.style.color = "red";
-    //         placedBet.style.border = "4px solid red";
-    //         walletDisplay.style.color = "red";
-    //         placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
-    //         playerScore = 0;
-    //         betAmount = 0;
     
-    // // walletDisplay.textContent = `$${wallet}`;
-    // // localStorage.setItem("wallet", wallet);
-
-    // placeBet.textContent = "Place Bet";
-    // placeBet.style.backgroundColor = "white";
-    // placeBet.color = "black";
-    // placeBet.style.outline = "none";
-
-    //         let ddCards = dealersDrawBlock.querySelectorAll("div");
-    //     ddCards.forEach(div=>{
-    //     if(div.classList.contains("bjCard")){
-
-    //      div.style.display = "none";
-    //      let card = document.createElement("div");
-    //      card.classList.add("card-specs");
-    //      card.innerHTML = `<h4>${bjCard.suit}</h4><h1>${bjCard.rank}</h1>`;
-    //      dealersDrawBlock.appendChild(card);
-
-    //     }
-    //     })
-
-    //         const buttons = [stay, hit, double];
-    //         buttons.forEach((button) => {
-    //         const icon = document.createElement("i");
-    //         icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
-
-    //         button.disabled = true;
-    //         button.innerHTML = "";
-    //         button.appendChild(icon);
-    //         button.classList.add("hold");
-
-    //     });
-    //         return;
-    //     }
 
         if(playerScore > 21){
           // dealerTurn();
           dealerLogic();
         }
-
-     })
+     }
 
 function calculateHandScore(hand) {
   let score = 0;
@@ -1068,7 +1170,8 @@ function dealerLogic() {
 }
 
 
-
+let KS = document.querySelectorAll(".KS");
+console.log("Keyboard Shortchut is - ",KS[0]);
 function resetGame(){
 
     mainGame.style.backgroundColor = "white";
@@ -1083,7 +1186,9 @@ function resetGame(){
     dealersCards = [];
 
     reBet.disabled = false;
-    rebetAmount = betAmount;
+    
+    rebetAmount = (!rebetAmount) ? betAmount : rebetAmount;
+    
     betAmount = 0;
 
     deckStack = [];
@@ -1112,10 +1217,10 @@ function resetGame(){
     let names = ["STAY","HIT","DOUBLE"]
 
         buttons.forEach((button,i) => {
-         button.innerHTML = "";
-
-        button.disabled = true;
+        // button.replaceChild(KS[i]);
         button.textContent = names[i];
+        button.appendChild(KS[i]);
+        button.disabled = true;
         button.classList.add("hold");
         
         });
