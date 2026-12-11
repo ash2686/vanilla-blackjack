@@ -301,10 +301,26 @@ for( let i = 0; i< moneyAmount.length; i++){
 let bets = document.querySelectorAll(".select-bet");
 let maxBet = 10000;
 
-    for(let i = 0; i < bets.length; i++){      
+    for(let i = 0; i < bets.length; i++){     
 
         bets[i].addEventListener("click",()=>{
-             buttonPress.play();
+                betAmountForGame(i);
+        })
+     }
+
+     document.addEventListener("keydown",(event)=>{
+
+            const validKeys = ['1', '2', '3', '4', '5', '6'];
+            if (validKeys.includes(event.key)) {
+            const index = Number(event.key) - 1;
+            if (bets[index].disabled) return;
+            betAmountForGame(index);
+          }
+        })  
+
+
+  function betAmountForGame(i){
+                 buttonPress.play();
              buttonPress.currentTime = 0;
             placeBet.disabled = false;
             gameStatus.textContent = "";
@@ -336,9 +352,8 @@ let maxBet = 10000;
                 betAmount -= parseInt(bets[i].textContent.slice(1));
                 alert("Max Bet Reached!");
                 placeBet.textContent = `Bet $${betAmount}`;               
-            }            
-        })
-    }
+            } 
+  }
 
  placeBet.onclick = ()=>{
             //         newStart.disabled = true;
@@ -472,9 +487,6 @@ function reGame(){
     return;
   }
   bets.forEach(bb=>bb.disabled=true);
-  console.log("REBET BUTTON FIRED");
-  console.log("Bet Amount", betAmount);
-  console.log("ReBet Amount", rebetAmount);
   if(wallet>=20){                
               //  betAmount += parseInt(bets[i].textContent.slice(1)); 
               betAmount = rebetAmount;  
@@ -488,6 +500,9 @@ function reGame(){
             }
 
             placeBet.disabled = false;
+            placeBet.style.backgroundColor = "black";
+            placeBet.style.color = "white";
+            placeBet.style.outline="4px solid red";
             doubleBet = false;
 
 
@@ -498,13 +513,23 @@ function reGame(){
 // }
 
 clearBet.addEventListener("click",()=>{
+  clearGameBets();
+})
+
+document.addEventListener("keydown",(event)=>{
+  if (event.key.toLowerCase() === "c") {
+        clearGameBets();
+      }
+})
+
+function clearGameBets(){
     bets.forEach(bb=>bb.disabled=false);
     placeBet.textContent = "Place Bet";
     placeBet.style.backgroundColor = "transparent";
     placeBet.style.color = "black";
     placeBet.style.outline = "none";
     betAmount = 0;
-})
+}
 
 
 function drawPlayerCards() {
@@ -612,7 +637,7 @@ function drawPlayerCards() {
      });
 
 
-     document.addEventListener("keydown",(e)=>{
+     document.addEventListener("keydown",(event)=>{
       if (event.key.toLowerCase() === "s") {
         stayTable();
       }
@@ -675,6 +700,7 @@ function drawPlayerCards() {
         placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
         wallet -= betAmount;
         betAmount += betAmount;
+        rebetAmount = betAmount;
         walletDisplay.textContent = `$${wallet}`;
 
         let nextCard = deckStack.pop();
@@ -1172,6 +1198,10 @@ function dealerLogic() {
 
 let KS = document.querySelectorAll(".KS");
 console.log("Keyboard Shortchut is - ",KS[0]);
+
+
+
+
 function resetGame(){
 
     mainGame.style.backgroundColor = "white";
@@ -1193,8 +1223,10 @@ function resetGame(){
 
     deckStack = [];
      for (d = 0 ; d < 8 ; d++){
-        deckStack.push(...shuffleDeck(deck));
+        deckStack.push(...createDeck());
     }
+
+    shuffleDeck(deckStack);
 
     dealersDrawBlock.replaceChildren(dealersTotalBlock);
     playersDrawBlock.replaceChildren(playersTotalBlock);
@@ -1205,6 +1237,10 @@ function resetGame(){
     dealersTotal = 0;
     dealersTotalH2.textContent = "-";
     playersTotalH2.textContent = "-";
+
+    placeBet.style.backgroundColor = "white";
+    placeBet.style.color = "black";
+    placeBet.style.outline="none";
 
     placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">-</h2>`;
     placedBet.style.color = "black";

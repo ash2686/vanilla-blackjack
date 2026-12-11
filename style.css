@@ -406,7 +406,7 @@ button{
 
 }
 
-.RB{
+.RB,.CB{
     position: absolute;
     top: 4%;
     right: 3%;
@@ -437,8 +437,8 @@ button{
     font-weight: bolder;
     font-size: 1.2rem;
     transition: all .3s ease-in-out;
-     box-shadow: 2px 2px 2px 2px black;
-
+    box-shadow: 2px 2px 2px 2px black;
+    position: relative;
 }
 
 .select-bet:hover{
@@ -522,14 +522,13 @@ button{
     position: absolute;
     bottom: 5%;
     left: 11.6%;
-    font-size: .9rem;
+    font-size: .6rem;
     text-align: center;
     font-weight: bolder;
     border-radius: 5px;
     cursor: pointer;
     transition: all .3s ease-in-out;
      box-shadow: 2px 2px 2px 2px black;
-
 }
 
 #clear-bet:hover{
@@ -733,6 +732,22 @@ button:active{
     border-radius: 50%;
     font-size: .7rem;
     font-weight: bolder;
+}
+
+.BKS{
+      position: absolute;
+    top: 8%;
+    right: 3%;
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid black;
+    border-radius: 50%;
+    font-size: .6rem;
+    font-weight: bolder;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
 }
 .players-controls-block button:hover{
     background-color: black;
