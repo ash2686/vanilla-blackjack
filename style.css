@@ -406,7 +406,7 @@ button{
 
 }
 
-.RB,.CB{
+.rb,.cb{
     position: absolute;
     top: 4%;
     right: 3%;
@@ -460,7 +460,7 @@ button{
     position: relative;
 }
 
-.PB,.NG{
+.pb,.ng{
     position: absolute;
     top: 2%;
     right: 2%;
@@ -474,7 +474,7 @@ button{
     align-items: center;
 }
 
-.NG{
+.ng{
     right: 4%;
 }
       
@@ -722,7 +722,7 @@ button:active{
     position: relative;
 }
 
-.KS{
+.ks{
     position: absolute;
     top: 4%;
     right: 3%;
@@ -734,7 +734,7 @@ button:active{
     font-weight: bolder;
 }
 
-.BKS{
+.bks{
       position: absolute;
     top: 8%;
     right: 3%;

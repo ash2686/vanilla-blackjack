@@ -100,7 +100,18 @@ let gameSound = document.getElementById("game-sound");
 
 console.log(gameSound)
 gameSound.onclick=()=>{
-     if(gameSound.src.includes("volume.png")){
+     muteGameSound();
+}
+
+document.addEventListener("keydown",(event)=>{
+   if (event.key.toLowerCase() === "m") {
+        muteGameSound();
+      }
+  })
+
+
+function muteGameSound(){
+  if(gameSound.src.includes("volume.png")){
          gameSound.src = "./assets/icons/mute.png";
 
          draw.volume = 0;
@@ -1196,8 +1207,8 @@ function dealerLogic() {
 }
 
 
-let KS = document.querySelectorAll(".KS");
-console.log("Keyboard Shortchut is - ",KS[0]);
+let ks = document.querySelectorAll(".ks");
+console.log("Keyboard Shortchut is - ",ks[0]);
 
 
 
@@ -1255,7 +1266,7 @@ function resetGame(){
         buttons.forEach((button,i) => {
         // button.replaceChild(KS[i]);
         button.textContent = names[i];
-        button.appendChild(KS[i]);
+        button.appendChild(ks[i]);
         button.disabled = true;
         button.classList.add("hold");
         
