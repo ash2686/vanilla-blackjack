@@ -33,6 +33,7 @@ let dealerScore = 0;
 
 let isFlipped = false;
 let dealerFlag = false;
+let gameFlag = false;
 
 let bjCard = {};
 
@@ -172,6 +173,12 @@ document.addEventListener('keydown', function(event) {
   if (event.code === 'Space') {
     // Optional: prevents the page from scrolling down
     event.preventDefault(); 
+
+    if(gameFlag){
+      alert("Finish the game!");
+      gameFlag = false;
+      return;
+    }
     
     resetGame();
   }
@@ -385,7 +392,8 @@ document.addEventListener("keydown",(event)=>{
 
 
 function betPlaced(){
-             newStart.disabled = true;
+                    gameFlag = true;            
+                    newStart.disabled = true;
                     lockBet.play();
                     lockBet.currentTime = 0;
                     const buttons = [stay, hit, double];
@@ -1135,6 +1143,9 @@ function dealerLogic() {
         button.appendChild(icon);
         button.classList.add("hold");
         });
+
+      gameFlag = false;
+      
 }
 
 
@@ -1262,7 +1273,7 @@ function gameStats(gameCount, playerWins, dealerWins, pushGames){
     gcBlock.innerHTML = `<h2>Games Played</h2><h2 id="gcStat">${gameCount}</h2>`;
     pwBlock.innerHTML = `<h2>Players Wins</h2><h2 id="pwStat">${playerWins}</h2><h4 id="pwpStat">Win Percentage - ${playerPercentage}</h4>`;
     dwBlock.innerHTML = `<h2>Dealers Wins</h2><h2 id="dwStat">${dealerWins}</h2><h4 id="dwpStat">Win Percentage - ${dealerPercentage}</h4>`;
-    pgBlock.innerHTML = `<h2>Pushed Games</h2><h2 id="pgStat">${pushGames}</h2><h4 id="pgpStat">Win Percentage - ${pushPercentage}</h4>`;
+    pgBlock.innerHTML = `<h2>Pushed Games</h2><h2 id="pgStat">${pushGames}</h2><h4 id="pgpStat">Push Percentage - ${pushPercentage}</h4>`;
     
     // console.log("Game Count - ",gameCount);
     // console.log("Player Wins - ",playerWins);
