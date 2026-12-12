@@ -428,14 +428,19 @@ function betPlaced(){
 let reBet = document.getElementById("rebet");
 
 reBet.addEventListener("click",()=>{
-  reGame();
+reGame();
 })
 
 document.addEventListener('keydown', function(event) {
   if (event.key.toLowerCase() === "r") {
-    reGame();
     // Optional: prevents the page from scrolling down
     event.preventDefault(); 
+      if(!gameFlag && reBet.disabled === true){
+    return;
+  }else{
+  reGame();
+  }
+    
     
   }
 });
