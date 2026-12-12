@@ -38,6 +38,8 @@ let gameFlag = false;
 let bjCard = {};
 
 let gameCount = Number(localStorage.getItem("gc")) || 0;
+let dbj = Number(localStorage.getItem("dbj")) || 0;
+let pbj = Number(localStorage.getItem("pbj")) || 0;
 
 let playerWins =  Number(localStorage.getItem("pw")) || 0;
 let dealerWins = Number(localStorage.getItem("dw")) || 0;
@@ -506,7 +508,7 @@ function drawPlayerCards() {
   let playersCard2 = deckStack.pop();  
   // let playersCard1 = {suit:"Hearts", rank:"6",value:6};
   // let playersCard1 = {suit:"Hearts", rank:"10",value:10};
-  //   let playersCard2 = {suit:"Hearts", rank:"A",value:11};
+    // let playersCard1 = {suit:"Hearts", rank:"A",value:11};
     // let playersCard2 = {suit:"Hearts",rank:"K",value:10};
   playersCards.push(playersCard1,playersCard2);
   
@@ -822,7 +824,7 @@ function drawDealerCards() {
   let dealersCard1 = deckStack.pop();
   let dealersCard2 = deckStack.pop();
 
-//   let dealersCard1 = {suit:"Hearts", rank:"A",value:11};
+  // let dealersCard1 = {suit:"Hearts", rank:"A",value:11};
   // let dealersCard1 = {suit:"Hearts", rank:"A",value:11};
   // let dealersCard2 = {suit:"Hearts",rank:"K",value:10};
 
@@ -1031,8 +1033,14 @@ function dealerLogic() {
         placedBet.style.backgroundColor = "orange";
         // placedBet.style.border = "4px solid orange";
         walletBlock.style.backgroundColor = "orange";
-        mainGame.style.backgroundColor = "orange";
+        // mainGame.style.backgroundColor = "orange";
+        mainGame.style.backgroundImage = "conic-gradient(red, yellow, green, blue,red)";
+
         wallet += betAmount; // Refund original bet
+        dbj++;
+        pbj++;
+        localStorage.setItem("dbj",dbj);
+        localStorage.setItem("pbj",pbj);
     } else if(dealerBJ){
         dealerBJSound.play();
         dealerBJSound.currentTime = 0;
@@ -1042,8 +1050,11 @@ function dealerLogic() {
         placedBet.style.backgroundColor = "red";
         // placedBet.style.border = "4px solid red";
         walletBlock.style.backgroundColor = "red";
-        mainGame.style.backgroundColor = "red";
+        // mainGame.style.backgroundColor = "red";
+        mainGame.style.backgroundImage = "linear-gradient(to right, red, green, blue)";
         placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
+        dbj++;
+        localStorage.setItem("dbj",dbj);
         // wallet += betAmount * 2.5; // Original bet + 3:2 payout
 
     }else if (playerBJ) {
@@ -1055,9 +1066,12 @@ function dealerLogic() {
         placedBet.style.backgroundColor = "green";
         // placedBet.style.border = "4px solid green";
         walletBlock.style.backgroundColor = "green";
-        mainGame.style.backgroundColor = "green";
+        // mainGame.style.backgroundColor = "green";
+        mainGame.style.backgroundImage = "linear-gradient(to right, red, green, blue)";
         placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${betAmount*1.5}</h2>`;
         wallet += betAmount * 2.5; // Original bet + 3:2 payout
+        pbj++;
+        localStorage.setItem("pbj",pbj);
      } else if(playerScore > 21){
         playerBusted.play();
         playerBusted.currentTime = 0;
@@ -1172,6 +1186,7 @@ let ks = document.querySelectorAll(".ks");
 
 function resetGame(){
 
+  mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";
 
     clearBet.disabled = false;
@@ -1286,8 +1301,8 @@ function gameStats(gameCount, playerWins, dealerWins, pushGames){
     //  console.log("Push %", pushPercentage);
 
     gcBlock.innerHTML = `<h2>Games Played</h2><h2 id="gcStat">${gameCount}</h2>`;
-    pwBlock.innerHTML = `<h2>Players Wins</h2><h2 id="pwStat">${playerWins}</h2><h4 style="font-weight:bolder; font-style: italic" id="pwpStat">Win Percentage - ${playerPercentage}</h4>`;
-    dwBlock.innerHTML = `<h2>Dealers Wins</h2><h2 id="dwStat">${dealerWins}</h2><h4 style="font-weight:bolder; font-style: italic" id="dwpStat">Win Percentage - ${dealerPercentage}</h4>`;
+    pwBlock.innerHTML = `<h2>Players Wins</h2><h2 id="pwStat">${playerWins}</h2><h4>BlackJacks - ${pbj}</h4><h4 style="font-weight:bolder; font-style: italic" id="pwpStat">Win Percentage - ${playerPercentage}</h4>`;
+    dwBlock.innerHTML = `<h2>Dealers Wins</h2><h2 id="dwStat">${dealerWins}</h2><h4>BlackJacks - ${dbj}</h4><h4 style="font-weight:bolder; font-style: italic" id="dwpStat">Win Percentage - ${dealerPercentage}</h4>`;
     pgBlock.innerHTML = `<h2>Pushed Games</h2><h2 id="pgStat">${pushGames}</h2><h4 style="font-weight:bolder; font-style: italic" id="pgpStat">Push Percentage - ${pushPercentage}</h4>`;
     
     // console.log("Game Count - ",gameCount);
@@ -1305,7 +1320,12 @@ function resetStats(){
     localStorage.removeItem("pg");
 }
 
+function removeBJS(){
+  localStorage.removeItem("pbj");
+  localStorage.removeItem("dbj")
+}
 
+// removeBJS();
 // resetStats();
 
 
