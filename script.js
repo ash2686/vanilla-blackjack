@@ -76,7 +76,7 @@ let dealersTotalBlock = document.getElementsByClassName("dealers-total-block")[0
 let rebetAmount = 0;
 let doubleBet = false;
 
-let doubleFlag = false;
+// let doubleFlag = false;
 let pbjFlag = false;
 
 let draw = new Audio("./assets/sounds/draw.mp3");
@@ -367,34 +367,7 @@ let maxBet = 10000;
   }
 
  placeBet.onclick = ()=>{
-            //         newStart.disabled = true;
-            //         lockBet.play();
-            //         lockBet.currentTime = 0;
-            //         const buttons = [stay, hit, double];
-            //         buttons.forEach((button) => {
-            //         button.disabled = true;                    
-            //         button.classList.add("hold");
-            //         });
-
-            //     placeBet.disabled = true;
-            
-            //     if(betAmount){
-            //     placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount}</h2>`;
-            //     wallet -=  betAmount;
-            //     rebetAmount = betAmount;
-            //     walletDisplay.textContent = `$${wallet}`;
-
-            //     drawPlayerCards();
-            //     let interval = setTimeout(()=>{
-            //         drawDealerCards();
-            //         clearInterval(interval);
-            //     },500)
-                
-            //  }else{
-            //     gameStatus.textContent = "Choose an amount to bet";
-            //  }
-
-            betPlaced();
+                 betPlaced();
 }    
 
 
@@ -444,34 +417,6 @@ function betPlaced(){
 let reBet = document.getElementById("rebet");
 
 reBet.addEventListener("click",()=>{
-  // gameCount.textContent = "";
-  // if(doubleBet){
-  //   rebetAmount = Math.round(rebetAmount/2);
-  // }
-
-  // if(rebetAmount > wallet){
-  //   alert("You dont have enought money to rebet");
-  //   return;
-  // }
-  // bets.forEach(bb=>bb.disabled=true);
-  // console.log("REBET BUTTON FIRED");
-  // console.log("Bet Amount", betAmount);
-  // console.log("ReBet Amount", rebetAmount);
-  // if(wallet>=20){                
-  //             //  betAmount += parseInt(bets[i].textContent.slice(1)); 
-  //             betAmount = rebetAmount;  
-  //              placeBet.textContent = `Bet $${betAmount}`;                   
-  //           }else{
-  //               alert("Bank Balance Low!");
-  //               placeBet.disabled = true;
-  //               placeBet.textContent = "Recharge";
-  //               gameStatus.textContent = "You are out of Chips";
-  //               bets.forEach(bb=>bb.disabled=true);
-  //           }
-
-  //           placeBet.disabled = false;
-  //           doubleBet = false;
-
   reGame();
 })
 
@@ -514,10 +459,7 @@ function reGame(){
             placeBet.style.backgroundColor = "black";
             placeBet.style.color = "white";
             placeBet.style.outline="4px solid red";
-            doubleBet = false;
-
-
-  
+            doubleBet = false;  
 }
 
 
@@ -625,23 +567,6 @@ function drawPlayerCards() {
 
 
      stay.addEventListener("click",()=>{
-        // buttonPress.play();
-        // buttonPress.currentTime = 0;
-        // const buttons = [stay, hit, double];
-
-
-
-        // buttons.forEach((button) => {
-        // const icon = document.createElement("i");
-        // icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
-
-        // button.disabled = true;
-        // button.innerHTML = "";
-        // button.appendChild(icon);
-        // button.classList.add("hold");
-        // });
-
-        // dealerTurn();
 
         stayTable();
 
@@ -693,9 +618,15 @@ function drawPlayerCards() {
         buttonPress.play();
         buttonPress.currentTime = 0;
             playersTotal = 0;
-            doubleFlag =  true;
+            // doubleFlag =  true;
             const buttons = [stay, hit, double];
             doubleBet = true;
+
+        if(doubleBet && (wallet < betAmount)){
+          alert("Not possible, you dont have enough balance");
+          doubleBet = false;
+          return;
+        }
 
         buttons.forEach((button) => {
         const icon = document.createElement("i");
@@ -1181,12 +1112,12 @@ function dealerLogic() {
 
     placeBet.textContent = "Click New Game";
     placeBet.style.backgroundColor = "transparent";
-    // placeBet.style.color = "black";
+    placeBet.style.color = "black";
     placeBet.style.outline = "none";
     placeBet.disabled = true;
 
     gameStats(gameCount,playerWins,dealerWins,pushGames);
-    doubleFlag = false;
+    // doubleFlag = false;
     bets.forEach(bb=>bb.disabled=true);
     reBet.disabled = true;
     clearBet.disabled = true;
