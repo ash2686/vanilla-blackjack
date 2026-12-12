@@ -1271,9 +1271,9 @@ function gameStats(gameCount, playerWins, dealerWins, pushGames){
     //  console.log("Push %", pushPercentage);
 
     gcBlock.innerHTML = `<h2>Games Played</h2><h2 id="gcStat">${gameCount}</h2>`;
-    pwBlock.innerHTML = `<h2>Players Wins</h2><h2 id="pwStat">${playerWins}</h2><h4 id="pwpStat">Win Percentage - ${playerPercentage}</h4>`;
-    dwBlock.innerHTML = `<h2>Dealers Wins</h2><h2 id="dwStat">${dealerWins}</h2><h4 id="dwpStat">Win Percentage - ${dealerPercentage}</h4>`;
-    pgBlock.innerHTML = `<h2>Pushed Games</h2><h2 id="pgStat">${pushGames}</h2><h4 id="pgpStat">Push Percentage - ${pushPercentage}</h4>`;
+    pwBlock.innerHTML = `<h2>Players Wins</h2><h2 id="pwStat">${playerWins}</h2><h4 style="font-weight:bolder; font-style: italic" id="pwpStat">Win Percentage - ${playerPercentage}</h4>`;
+    dwBlock.innerHTML = `<h2>Dealers Wins</h2><h2 id="dwStat">${dealerWins}</h2><h4 style="font-weight:bolder; font-style: italic" id="dwpStat">Win Percentage - ${dealerPercentage}</h4>`;
+    pgBlock.innerHTML = `<h2>Pushed Games</h2><h2 id="pgStat">${pushGames}</h2><h4 style="font-weight:bolder; font-style: italic" id="pgpStat">Push Percentage - ${pushPercentage}</h4>`;
     
     // console.log("Game Count - ",gameCount);
     // console.log("Player Wins - ",playerWins);

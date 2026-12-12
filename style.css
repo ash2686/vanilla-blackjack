@@ -39,6 +39,7 @@
     display: none;
     justify-content: center;
     align-items: center;
+    font-style: italic;
 }
 
 #new-start:hover{
