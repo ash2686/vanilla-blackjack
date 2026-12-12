@@ -99,7 +99,7 @@ newSound.volume = 0.1;
 
 let gameSound = document.getElementById("game-sound");
 
-console.log(gameSound)
+// console.log(gameSound)
 gameSound.onclick=()=>{
      muteGameSound();
 }
@@ -383,9 +383,12 @@ document.addEventListener("keydown",(event)=>{
    if (event.key === 'Enter') {
     // Prevents default behavior (like submitting a form and refreshing the page)
     event.preventDefault(); 
-    
-    // Call your function here
+    if(placeBet.disabled === true){
+      return;
+    }
+    else{
     betPlaced();
+    }
   }
 
 })
@@ -544,9 +547,9 @@ function drawPlayerCards() {
       clearInterval(interval);
       playerScore = calculateHandScore(playersCards);
 
-        console.log("Players cards are - ",playersCards);
+        // console.log("Players cards are - ",playersCards);
          let playerBJ = playersCards.length === 2 && playerScore === 21;
-        console.log("Is it a Players blackjack - ",playerBJ)
+        // console.log("Is it a Players blackjack - ",playerBJ)
         if(playerBJ){
        let names = ["STAY","HIT","DOUBLE"]
 
@@ -612,13 +615,20 @@ function drawPlayerCards() {
 
 
 
-     double.addEventListener("click",()=>{      
-        doubleTable();
+     double.addEventListener("click",()=>{          
+        doubleTable();      
      })
 
-     document.addEventListener("keydown",()=>{
+     document.addEventListener("keydown",(event)=>{
        if (event.key.toLowerCase() === "d") {
+          console.log("Number of Players Cards are - ",playersCards.length)
+        if(playersCards.length > 2){
+          alert("Cannot Double Down now!")
+          return;
+        } else{
+
         doubleTable();
+        }
       }
      })
 
@@ -1150,7 +1160,7 @@ function dealerLogic() {
 
 
 let ks = document.querySelectorAll(".ks");
-console.log("Keyboard Shortchut is - ",ks[0]);
+// console.log("Keyboard Shortchut is - ",ks[0]);
 
 
 
