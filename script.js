@@ -18,6 +18,8 @@ let placedBet = document.querySelector("#placed-bet");
 let betAmount = 0;
 let clearBet = document.getElementById("clear-bet");
 
+let betFlag = false;
+
 let hit = document.getElementById("hit");
 let stay = document.getElementById("stay");
 let double = document.getElementById("double");
@@ -101,6 +103,16 @@ newSound.volume = 0.1;
 
 let gameSound = document.getElementById("game-sound");
 
+let keysIcon = document.getElementById("keys-icon");
+let quickGameBlock = document.querySelector(".quick-game");
+
+// console.log(quickGameBlock.style.display === "none");
+
+keysIcon.addEventListener("click",()=>{
+  quickGameBlock.classList.toggle("show");
+})
+
+
 // console.log(gameSound)
 gameSound.onclick=()=>{
      muteGameSound();
@@ -172,7 +184,7 @@ const buttons = [stay, hit, double];
 });
 
 document.addEventListener('keydown', function(event) {
-  if (event.code === 'Space') {
+  if (event.code === 'Space' || event.key === 'ArrowUp') {
     // Optional: prevents the page from scrolling down
     event.preventDefault(); 
 
@@ -339,6 +351,19 @@ let maxBet = 10000;
         })  
 
 
+
+      document.addEventListener("keydown",(event)=>{
+          if (event.key === "ArrowRight") {
+
+            if(playersCards.length > 0){
+              return;
+            }else{
+             betAmountForGame(5);
+            }
+          }
+      })  
+
+
   function betAmountForGame(i){
                  buttonPress.play();
              buttonPress.currentTime = 0;
@@ -373,6 +398,9 @@ let maxBet = 10000;
                 alert("Max Bet Reached!");
                 placeBet.textContent = `Bet $${betAmount}`;               
             } 
+
+
+            betFlag = true;
   }
 
  placeBet.onclick = ()=>{
@@ -382,10 +410,12 @@ let maxBet = 10000;
 
 document.addEventListener("keydown",(event)=>{
 
-   if (event.key === 'Enter') {
-    // Prevents default behavior (like submitting a form and refreshing the page)
+   if (event.key === 'Enter' || event.key === "ArrowDown") {
+    // Prevents default behavior (like submitting a form and refreshing the page);
+    console.log("Game flag is - ",gameFlag);
+    console.log("Bet flag is - ",betFlag);
     event.preventDefault(); 
-    if(placeBet.disabled === true){
+    if(playersCards.length > 0){
       return;
     }
     else{
@@ -434,7 +464,7 @@ reGame();
 })
 
 document.addEventListener('keydown', function(event) {
-  if (event.key.toLowerCase() === "r") {
+  if (event.key.toLowerCase() === "r" || event.key === "ArrowLeft") {
     // Optional: prevents the page from scrolling down
     event.preventDefault(); 
       if(!gameFlag && reBet.disabled === true){
@@ -450,7 +480,7 @@ document.addEventListener('keydown', function(event) {
 
 
 function reGame(){
-
+  betFlag = true;
    gameCount.textContent = "";
   if(doubleBet){
     rebetAmount = Math.round(rebetAmount/2);
@@ -592,8 +622,12 @@ function drawPlayerCards() {
 
 
      document.addEventListener("keydown",(event)=>{
-      if (event.key.toLowerCase() === "s") {
-        stayTable();
+      if (event.key.toLowerCase() === "s" || event.key === ",") {
+        if(playersCards.length < 2 || gameFlag === false){
+          return;
+          }else{
+          stayTable();
+        }
       }
      })
 
@@ -627,10 +661,10 @@ function drawPlayerCards() {
      })
 
      document.addEventListener("keydown",(event)=>{
-       if (event.key.toLowerCase() === "d") {
+       if (event.key.toLowerCase() === "d" || event.key === "/") {
           console.log("Number of Players Cards are - ",playersCards.length)
-        if(playersCards.length > 2){
-          alert("Cannot Double Down now!")
+        if(playersCards.length > 2 || playersCards.length < 2 || gameFlag === false){
+          // alert("Cannot Double Down now!");
           return;
         } else{
 
@@ -716,8 +750,12 @@ function drawPlayerCards() {
       })
 
       document.addEventListener("keydown",(event)=>{
-         if (event.key.toLowerCase() === "h") {
+         if (event.key.toLowerCase() === "h" || event.key === ".") {
+          if(playersCards.length < 2 || gameFlag === false){
+            return;
+          }else{
           hitTable();
+          }
          }
       })
 
@@ -1159,7 +1197,7 @@ function dealerLogic() {
     reBet.disabled = true;
     clearBet.disabled = true;
     newStart.disabled = false;
-    newStart.style.backgroundColor = "transparent";
+    newStart.style.backgroundColor = "white";
 
   const buttons = [stay, hit, double];
 
@@ -1174,6 +1212,7 @@ function dealerLogic() {
         });
 
       gameFlag = false;
+      betFlag = false;
       
 }
 
@@ -1186,8 +1225,9 @@ let ks = document.querySelectorAll(".ks");
 
 function resetGame(){
 
-  mainGame.style.backgroundImage = "none";
+    mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";
+    // betFlag = false;
 
     clearBet.disabled = false;
     placeBet.disabled = false;
