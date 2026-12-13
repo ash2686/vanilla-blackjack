@@ -29,7 +29,7 @@
     /* padding: none; */
     font-size: 1.5rem;
     font-weight: bolder;
-    z-index: 20;
+    /* z-index: 20; */
     border:1px solid black;
     background-color: white;
     color: black;
@@ -40,11 +40,14 @@
     justify-content: center;
     align-items: center;
     font-style: italic;
+    z-index: 100;
+    border-radius: 10px;
+    transition: all .3s ease;
 }
 
 #new-start:hover{
     background-color: black;
-    color:white
+    color: white;
     /* color: black; */
 }
 
@@ -76,21 +79,22 @@
     box-shadow: 2px 2px 2px 2px black;
     /* display: flex; */
     display: none;
+    
 }
 
 #wallet-display{
     letter-spacing: .1rem;
 }
 
-button{
+/* button{
     background-color: transparent;
     font-weight: bolder;
     border-radius: 10px;
-    /* border: 1px solid black; */
+    border: 1px solid black;
     border: none;
     outline: none;
-    /* padding: 1rem; */
-}
+    padding: 1rem;
+} */
 
 .welcome-screen{
     width: 100%;
@@ -336,7 +340,7 @@ button{
     left: 50%;
     width: 70%;
     height: 70%;
-    border: 1px solid black;
+    border: 10px solid black;
     transform: translate(-50%,-50%);
     background-color: white;
     z-index: 100;
@@ -344,6 +348,8 @@ button{
     flex-direction: column;
     justify-content: flex-start;
     display: none;
+    border-radius: 10px;
+    background-color: grey;
 }
 
 .show{
@@ -844,6 +850,7 @@ button:active{
     cursor: pointer;
     box-shadow: 2px 2px 2px 2px black;
     position: relative;
+    border-radius: 10px;
 }
 
 .ks{

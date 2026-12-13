@@ -279,7 +279,7 @@ for( let i = 0; i< moneyAmount.length; i++){
         buyChips.disabled = false;
         moneyAmount[i].classList.add("highlight");
         purchaseAmount  += parseInt(moneyAmount[i].textContent.trim().slice(1));
-        console.log("Purchase Amount is - ", purchaseAmount);
+        // console.log("Purchase Amount is - ", purchaseAmount);
 
         // console.log("Purchase Amount is - ", purchaseAmount);
              if(purchaseAmount>100000){
@@ -412,8 +412,8 @@ document.addEventListener("keydown",(event)=>{
 
    if (event.key === 'Enter' || event.key === "ArrowDown") {
     // Prevents default behavior (like submitting a form and refreshing the page);
-    console.log("Game flag is - ",gameFlag);
-    console.log("Bet flag is - ",betFlag);
+    // console.log("Game flag is - ",gameFlag);
+    // console.log("Bet flag is - ",betFlag);
     event.preventDefault(); 
     if(playersCards.length > 0){
       return;
@@ -427,6 +427,7 @@ document.addEventListener("keydown",(event)=>{
 
 
 function betPlaced(){
+                    gameStatus.textContent = "";
                     gameFlag = true;            
                     newStart.disabled = true;
                     lockBet.play();
@@ -662,7 +663,7 @@ function drawPlayerCards() {
 
      document.addEventListener("keydown",(event)=>{
        if (event.key.toLowerCase() === "d" || event.key === "/") {
-          console.log("Number of Players Cards are - ",playersCards.length)
+          // console.log("Number of Players Cards are - ",playersCards.length);
         if(playersCards.length > 2 || playersCards.length < 2 || gameFlag === false){
           // alert("Cannot Double Down now!");
           return;
@@ -739,7 +740,7 @@ function drawPlayerCards() {
         })
 
         playerScore = calculateHandScore(playersCards);
-        console.log("Double Block Player score is - ", playerScore)
+        // console.log("Double Block Player score is - ", playerScore);
         dealerTurn();
 
      }
@@ -1197,7 +1198,7 @@ function dealerLogic() {
     reBet.disabled = true;
     clearBet.disabled = true;
     newStart.disabled = false;
-    newStart.style.backgroundColor = "white";
+    newStart.style.backgroundColor = "transparent";
 
   const buttons = [stay, hit, double];
 
@@ -1224,7 +1225,7 @@ let ks = document.querySelectorAll(".ks");
 
 
 function resetGame(){
-
+    newStart.style.backgroundColor = "";
     mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";
     // betFlag = false;
