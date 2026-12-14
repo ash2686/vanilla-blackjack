@@ -209,6 +209,11 @@ if(wallet){
             walletDisplay.textContent = `$${wallet}`;
 }
 
+function emptyBalance(){
+  localStorage.removeItem('wallet');
+}
+
+// emptyBalance();
 // newStart.style.display = "none";
 // walletBlock.style.display = "none";
 
