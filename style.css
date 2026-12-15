@@ -892,3 +892,15 @@ button:active{
 }
 
 
+#visitor-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 0;
+  /* font-size: 12px; */
+  /* line-height: 1; */
+  color: black;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 100;
+  /* color: red; */
+}

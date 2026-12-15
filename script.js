@@ -669,7 +669,7 @@ function drawPlayerCards() {
      document.addEventListener("keydown",(event)=>{
        if (event.key.toLowerCase() === "d" || event.key === "/") {
           // console.log("Number of Players Cards are - ",playersCards.length);
-        if(playersCards.length > 2 || playersCards.length < 2 || gameFlag === false){
+        if(playersCards.length > 2 || playersCards.length > 2 || gameFlag === false){
           // alert("Cannot Double Down now!");
           return;
         } else{
@@ -745,8 +745,13 @@ function drawPlayerCards() {
         })
 
         playerScore = calculateHandScore(playersCards);
-        // console.log("Double Block Player score is - ", playerScore);
-        dealerTurn();
+
+        if(playerScore>21){
+          dealerLogic();
+        }else{
+           dealerTurn();
+        }
+       
 
      }
   
@@ -1187,8 +1192,10 @@ function dealerLogic() {
     localStorage.setItem("wallet", wallet);
 
     if(wallet < 20){
-      gameOver.play();
+      setTimeout(()=>{
+        gameOver.play();
       gameOver.currentTime = 0;
+      },2000);     
     }
 
     placeBet.textContent = "Click New Game";

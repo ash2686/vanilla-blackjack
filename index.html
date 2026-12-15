@@ -132,11 +132,61 @@
                     <!-- <button id="place-bett">Place Bet</button> -->
             </div>
 
+
+            <div id="visitor-badge" aria-live="polite">
+             Unique Visitors: <span id="visitor-count">-</span>
         </div>
 
+        </div>       
+
+      </div>   
+      
+<script>
+  const WORKSPACE = "ash-sharmas-team-6540";
+  const COUNTER = 'uniquevisitors-6540';
+  const STORAGE_KEY = 'blackjack_counted_unique_v1';
+
+  const parts = [
+    'https:/',
+    'api.counterapi.dev',
+    'v2',
+    encodeURIComponent(WORKSPACE),
+    encodeURIComponent(COUNTER)
+  ];
+  const BASE_URL = parts.join('/');
+
+  const countEl = document.getElementById('visitor-count');
+
+  async function loadUniqueVisitors() {
+    try {
+      const alreadyCounted = localStorage.getItem(STORAGE_KEY) === '1';
+      const url = alreadyCounted ? BASE_URL : BASE_URL + '/up';
+
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error('Counter request failed: ' + res.status);
+      }
+
+      const payload = await res.json();
+      if (!alreadyCounted) {
+        localStorage.setItem(STORAGE_KEY, '1');
+      }
+
+      const value = payload.data?.up_count ?? payload.value;
+      if (typeof value === 'number') {
+        countEl.textContent = value.toLocaleString();
+      }
+    } catch (err) {
+      console.error('Visitor counter failed:', err);
+    }
+  }
+
+  loadUniqueVisitors();
+</script>
 
 
-      </div>      
+
+      
 <script src="script.js"></script>
 </body>
 </html>
