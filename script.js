@@ -189,8 +189,8 @@ document.addEventListener('keydown', function(event) {
     event.preventDefault(); 
 
     if(gameFlag){
-      alert("Finish the game!");
-      gameFlag = false;
+      gameStatus.text = "Game in progress";
+      // gameFlag = false;
       return;
     }
     
@@ -1195,7 +1195,7 @@ function dealerLogic() {
       setTimeout(()=>{
         gameOver.play();
       gameOver.currentTime = 0;
-      },2000);     
+      },1000);     
     }
 
     placeBet.textContent = "Click New Game";

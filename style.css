@@ -553,6 +553,9 @@ html, body {
     border-radius: 50%;
     font-size: .5rem;
     font-weight: bolder;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 
