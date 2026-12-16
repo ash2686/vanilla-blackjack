@@ -4,6 +4,12 @@
     padding: 0;
 }
 
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
 .main-container{
     width: 100vw;
     height: 100vh;
@@ -111,6 +117,7 @@
     background-position: center;
     color: whitesmoke;
     font-size: 1.5rem;
+    overflow: hidden;
     /* background-color: blue; */
     /* display: none; */
 }
@@ -903,4 +910,219 @@ button:active{
   pointer-events: none;
   z-index: 100;
   /* color: red; */
+}
+
+/* ************************************* MEDIA QUERIES ****************************************** */
+
+@media (max-width: 600px) {
+     * {
+        box-sizing: border-box;
+    }
+     html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+    }
+
+.main-container{
+       height: 100vh;
+        height: 100dvh;
+        width: 100%;       
+    }
+
+     .welcome-screen {
+        height: 100vh;
+        height: 100dvh;
+        width: 100%;
+        /* overflow: hidden; */
+        /* display: none; */
+        
+          background-image:linear-gradient(to right, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('./assets/bjbg.jpg');
+    }
+  .welcome-screen .welcome-text{
+    /* background-color: red; */
+    font-size: .9rem;
+    padding: 8rem 0;
+
+    /* display: none; */
+  }
+
+  #new-game{
+    width: 90%;
+  }
+
+  .buy-chips-block{
+    width: 90%;
+  }
+
+  .buy-chips-block .amount-block h2{
+    font-size: .9rem;
+  }
+  
+  .buy-chips-block .amount-block{
+    /* background-color: red; */
+    padding: 1rem 0;
+  }
+  .amount-block .money-block{
+    /* background-color: yellow; */
+    padding: 5rem 2rem;
+  }
+
+  .amount-block .buy-button-block{
+    padding: 0;
+    width: 100%;
+    align-items: center;
+    /* background-color: red; */
+  }
+
+  #buy-chips{
+    width: 90%;
+    font-weight: bolder;
+    font-size: 1rem;
+  }
+
+  #reset-amount{
+    font-size: .6rem;
+    font-weight: bolder;
+  }
+
+  .money-block .dollar{
+    font-size:  .9rem;
+  }
+ .wallet-block{
+    height: 5rem;
+    width: 7rem;
+    font-size: 1rem;
+ }
+
+ #new-start{
+    height: 5rem;
+    width: 7rem;
+    font-size: 1rem;
+ }
+
+ .main-game{
+    /* background-color: red; */
+    padding: 2rem 0;
+ }
+.cards-deck{
+    display: none;
+}
+
+.stats{
+    display: none;
+    width: 100%;
+    height: 10%;
+    flex-direction: row;
+    /* background-color: yellow; */
+    top: 90%;
+}
+
+.stats-block{
+    width: 24%;
+    height: 100%;
+    font-size: .6rem;
+    box-shadow: none;
+    /* padding: .3rem; */
+}
+
+.players-controls-block{
+    /* display: none; */
+    width: 100%;
+    /* background-color: red; */
+}
+
+.players-controls-block button{
+    width: 25%;
+    height: 70%;
+    font-size: 1rem;
+    box-shadow: 1px 1px 1px 1px black;
+}
+
+.ks,.ng,.pb{
+    display: none;
+}
+.players-block .betting-block{
+    /* display: none; */
+    grid-template-rows: repeat(1,1fr);
+    grid-template-columns: repeat(7,1fr);
+    /* background-color: aqua; */
+    width: 100%;
+    height: 15%;
+    left:0;
+    top:110%;
+    gap: .5rem;
+    padding: 0 .5rem;
+    /* align-items: center;
+    justify-content: center; */
+    /* transform: none; */
+}
+
+.select-bet{
+    font-size: .8rem;
+    box-shadow: 1px 1px 1px 1px black;
+}
+
+#place-bet{
+    font-size: .8rem;
+    box-shadow: 1px 1px 1px 1px black;
+}
+.bks,.rb{
+    display: none;
+}
+
+#placed-bet{
+    display: none;
+}
+
+#clear-bet{
+    display: none;
+}
+
+.quick-game, .mute-block, .keys-block{
+    display: none;
+}
+
+.players-block,.dealers-block{
+    /* background-color: yellow; */
+    width: 100%;
+    height: 40%;
+     /* background-color: blue; */
+     position: relative;
+}
+
+.card-specs, #dummy-card{
+width: 3.8rem;
+height: 5rem;
+font-size: .7rem;
+box-shadow: 1px 1px 1px 1px black;
+margin: 0 .5rem;
+}
+
+.dealers-total-block,.players-total-block{
+    width: 4rem;
+    height: 2rem;
+    font-size: .6rem;
+   
+}
+
+.players-draw-block{
+    width: 90%;
+    top: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.dealers-draw-block{
+    width: 90%;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+
+}
+
+
+
+
 }
