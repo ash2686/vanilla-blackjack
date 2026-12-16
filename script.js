@@ -46,6 +46,14 @@ let pbj = Number(localStorage.getItem("pbj")) || 0;
 let playerWins =  Number(localStorage.getItem("pw")) || 0;
 let dealerWins = Number(localStorage.getItem("dw")) || 0;
 let pushGames = Number(localStorage.getItem("pg")) || 0;
+let doubleBJ = Number(localStorage.getItem("doubleBJ")) || 0;
+// let streak = document.getElementById(streak);
+
+let playerStreak = Number(localStorage.getItem("playerStreak")) || 0;
+let dealerStreak = Number(localStorage.getItem("dealerStreak")) || 0;
+
+let highPlayerS = Number(localStorage.getItem("highPlayerS")) || 0;
+let highDealerS = Number(localStorage.getItem("highDealerS")) || 0;
 
 let tenValues = ["K", "Q", "J", "10"];
 
@@ -544,7 +552,7 @@ function drawPlayerCards() {
   let playersCard2 = deckStack.pop();  
   // let playersCard1 = {suit:"Hearts", rank:"6",value:6};
   // let playersCard1 = {suit:"Hearts", rank:"10",value:10};
-    // let playersCard1 = {suit:"Hearts", rank:"A",value:11};
+    // let playersCard1 = {suit:"Spades", rank:"A",value:11};
     // let playersCard2 = {suit:"Hearts",rank:"K",value:10};
   playersCards.push(playersCard1,playersCard2);
   
@@ -605,6 +613,9 @@ function drawPlayerCards() {
         });
          
         pbjFlag = true;
+        // setTimeout(()=>{
+        //   dealerTurn();
+        // }, 5000)
         // dealerTurn();
   }
 
@@ -941,8 +952,11 @@ function drawDealerCards() {
       
       
       if(pbjFlag){
-        dealerTurn();
+        setTimeout(()=>{
+          dealerTurn();
         pbjFlag = false;
+        },1000)
+        
       }
     }
   }, 1000);
@@ -1088,8 +1102,11 @@ function dealerLogic() {
         wallet += betAmount; // Refund original bet
         dbj++;
         pbj++;
+        doubleBJ++;
+
         localStorage.setItem("dbj",dbj);
         localStorage.setItem("pbj",pbj);
+        localStorage.setItem("doubleBJ",doubleBJ);
     } else if(dealerBJ){
         dealerBJSound.play();
         dealerBJSound.currentTime = 0;
@@ -1104,7 +1121,16 @@ function dealerLogic() {
         placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
         dbj++;
         localStorage.setItem("dbj",dbj);
-        // wallet += betAmount * 2.5; // Original bet + 3:2 payout
+
+         dealerStreak++;
+        localStorage.setItem("dealerStreak",dealerStreak);
+        playerStreak = 0;
+        localStorage.setItem("playerStreak",playerStreak);
+        if(dealerStreak > highDealerS){
+          highDealerS = dealerStreak;
+          localStorage.setItem("highDealerS",highDealerS);
+        }
+    // wallet += betAmount * 2.5; // Original bet + 3:2 payout
 
     }else if (playerBJ) {
         playerBJSound.play();
@@ -1121,6 +1147,16 @@ function dealerLogic() {
         wallet += betAmount * 2.5; // Original bet + 3:2 payout
         pbj++;
         localStorage.setItem("pbj",pbj);
+
+        playerStreak++;
+        localStorage.setItem("playerStreak",playerStreak);
+
+        dealerStreak = 0;
+        localStorage.setItem("dealerStreak",dealerStreak);
+         if(playerStreak > highPlayerS){
+          highPlayerS = playerStreak;
+          localStorage.setItem("highPlayerS",highPlayerS);
+        }
      } else if(playerScore > 21){
         playerBusted.play();
         playerBusted.currentTime = 0;
@@ -1132,6 +1168,15 @@ function dealerLogic() {
         walletBlock.style.backgroundColor = "red";
         mainGame.style.backgroundColor = "red";
         placedBet.innerHTML = `<h2>You Lost</h2><h2 id="set-bet">$${betAmount}</h2>`;
+        
+        dealerStreak++;
+        localStorage.setItem("dealerStreak",dealerStreak);
+        playerStreak = 0;
+        localStorage.setItem("playerStreak",playerStreak);
+         if(dealerStreak > highDealerS){
+          highDealerS = dealerStreak;
+          localStorage.setItem("highDealerS",highDealerS);
+        }
      } 
        
      else if (dealerScore > 21) {
@@ -1147,6 +1192,15 @@ function dealerLogic() {
         placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${betAmount}</h2>`;
        
         wallet += betAmount * 2; 
+
+        playerStreak++;
+        localStorage.setItem("playerStreak",playerStreak);
+        dealerStreak = 0;
+        localStorage.setItem("dealerStreak",dealerStreak);
+         if(playerStreak > highPlayerS){
+          highPlayerS = playerStreak;
+          localStorage.setItem("highPlayerS",highPlayerS);
+        }
         // Original bet + 1:1 payout
     } else if (playerScore > dealerScore) {
         playerVictory.play();
@@ -1161,6 +1215,15 @@ function dealerLogic() {
         localStorage.setItem("pw",playerWins);
          
         wallet += betAmount * 2; 
+
+        playerStreak++;
+        localStorage.setItem("playerStreak",playerStreak);
+        dealerStreak = 0;
+        localStorage.setItem("dealerStreak",dealerStreak);
+         if(playerStreak > highPlayerS){
+          highPlayerS = playerStreak;
+          localStorage.setItem("highPlayerS",highPlayerS);
+        }
         
     } else if (dealerScore > playerScore) {
         dealerVictory.play();
@@ -1173,6 +1236,15 @@ function dealerLogic() {
         walletBlock.style.backgroundColor = "red";
         mainGame.style.backgroundColor = "red";
         localStorage.setItem("dw",dealerWins);
+        
+        dealerStreak++;
+        localStorage.setItem("dealerStreak",dealerStreak);
+        playerStreak = 0;
+        localStorage.setItem("playerStreak",playerStreak);
+         if(dealerStreak > highDealerS){
+          highDealerS = dealerStreak;
+          localStorage.setItem("highDealerS",highDealerS);
+        }
         // Bet was already deducted when placed
     } else {
         pushGame.play();
@@ -1332,13 +1404,9 @@ function resetGame(){
 
 function gameStats(gameCount, playerWins, dealerWins, pushGames){
 
-    // let gcStat = document.getElementById("gcStat");
-    // let pwStat = document.getElementById("pwStat");
-    // let pwpStat = document.getElementById("pwpStat");
-    // let dwStat = document.getElementById("dwStat");
-    // let dwpStat = document.getElementById("dwpStat");
-    // let pgStat = document.getElementById("pgStat");
-    // let pgpStat = document.getElementById("pgpStat");
+    let streakWinner =``;
+    let hp,hd = ``;
+
     if(gameCount > 0){
      playerPercentage = ((playerWins/gameCount)*100).toFixed(2);
      dealerPercentage = ((dealerWins/gameCount)*100).toFixed(2);
@@ -1349,19 +1417,22 @@ function gameStats(gameCount, playerWins, dealerWins, pushGames){
         pushPercentage = 0;
     }
 
-    //  console.log("Player %", playerPercentage);
-    //  console.log("Dealer %", dealerPercentage);
-    //  console.log("Push %", pushPercentage);
+    if(playerStreak > 0 && dealerStreak === 0){
+       streakWinner = `<h4 id="streak"><span class="streak">Streak [ PLAYER ] - ${playerStreak}</span></h4>`;
+    }else if(dealerStreak > 0 && playerStreak === 0){
+      streakWinner = `<h4 id="streak"><span class="streak">Streak [ DEALER ] - ${dealerStreak}</span></h4>`;
+    }else{
+      streakWinner = "";
+    }
+    
+   
 
-    gcBlock.innerHTML = `<h2>Games Played</h2><h2 id="gcStat">${gameCount}</h2>`;
+    gcBlock.innerHTML = `<h2>Games Played</h2><h2 id="gcStat">${gameCount}</h2>${streakWinner}<h5>Players Streak - ${highPlayerS} | Dealers Streak - ${highDealerS}</h5>`;
     pwBlock.innerHTML = `<h2>Players Wins</h2><h2 id="pwStat">${playerWins}</h2><h4>BlackJacks - ${pbj}</h4><h4 style="font-weight:bolder; font-style: italic" id="pwpStat">Win Percentage - ${playerPercentage}</h4>`;
     dwBlock.innerHTML = `<h2>Dealers Wins</h2><h2 id="dwStat">${dealerWins}</h2><h4>BlackJacks - ${dbj}</h4><h4 style="font-weight:bolder; font-style: italic" id="dwpStat">Win Percentage - ${dealerPercentage}</h4>`;
-    pgBlock.innerHTML = `<h2>Pushed Games</h2><h2 id="pgStat">${pushGames}</h2><h4 style="font-weight:bolder; font-style: italic" id="pgpStat">Push Percentage - ${pushPercentage}</h4>`;
+    pgBlock.innerHTML = `<h2>Pushed Games</h2><h2 id="pgStat">${pushGames}<h4>BlackJack Push - ${doubleBJ}</h4></h2><h4 style="font-weight:bolder; font-style: italic" id="pgpStat">Push Percentage - ${pushPercentage}</h4>`;
     
-    // console.log("Game Count - ",gameCount);
-    // console.log("Player Wins - ",playerWins);
-    // console.log("Dealers Wins - ",dealerWins);
-    // console.log("Push Games - ",pushGames);
+  
 
 }
 
