@@ -1097,8 +1097,8 @@ button:active{
 }
 
 .card-specs, #dummy-card{
-width: 3.8rem;
-height: 5rem;
+width: 3.4rem;
+height: 4rem;
 font-size: .7rem;
 box-shadow: 1px 1px 1px 1px black;
 margin: 0 .5rem;
@@ -1125,7 +1125,19 @@ margin: 0 .5rem;
 
 }
 
-
+.game-status{
+    position: absolute;
+    top: 41%;
+    left: 50%;
+    width: 70%;
+    height: 10%;
+    /* background-color: red; */
+    transform: translate(-50%,-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: .8rem;
+}
 
 
 }
