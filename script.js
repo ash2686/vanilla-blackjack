@@ -1381,6 +1381,7 @@ function resetGame(){
     if (deckStack.length < 20) {
           deckStack = shuffleDeck([...deckStack, ...spareDeck]);
           spareDeck = [];
+          gameStats.textContent = "Shoe Shuffled!!";
         }
 
 saveShoe();
@@ -1470,9 +1471,9 @@ function gameStats(gameCount, playerWins, dealerWins, pushGames){
     }
 
     if(playerStreak > 0 && dealerStreak === 0){
-       streakWinner = `<h4 id="streak"><span class="streak">Streak [ Player ] - ${playerStreak}</span></h4>`;
+       streakWinner = `<h4 id="streak"><span class="streak">Current Streak [ Player ] - ${playerStreak}</span></h4>`;
     }else if(dealerStreak > 0 && playerStreak === 0){
-      streakWinner = `<h4 id="streak"><span class="streak">Streak [ Dealer ] - ${dealerStreak}</span></h4>`;
+      streakWinner = `<h4 id="streak"><span class="streak">Current Streak [ Dealer ] - ${dealerStreak}</span></h4>`;
     }else{
       streakWinner = "";
     }
