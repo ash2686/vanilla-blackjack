@@ -1338,8 +1338,8 @@ let ks = document.querySelectorAll(".ks");
 
 function resetGame(){
 
-    // console.log("New Card Stack length is - ",spareDeck.length);
-    // console.log("Old Card Stack length is - ",deckStack.length);
+    console.log("New Card Stack length is - ",spareDeck.length);
+    console.log("Old Card Stack length is - ",deckStack.length);
     newStart.style.backgroundColor = "";
     mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";

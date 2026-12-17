@@ -368,11 +368,48 @@ html, body {
     height: 50%;
     /* border: 1px solid black; */
     display: flex;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
     position: relative;
 } 
 
+.laptop, .desktop{
+    width: 50%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* background-color: red; */
+    position: relative;
+}
+
+.laptop img, .desktop img{
+    max-width: 100% !important;
+    height: auto;
+    display: block;
+    object-fit: contain !important;
+}
+
+.device-label{
+    padding: 1rem;
+    background-color: black;
+    color: red;
+    font-weight: bolder;
+    border-radius:  5px;
+    position: absolute;
+    font-size: 2rem;
+    top: 0;
+}
+
+.quick-label{
+      padding: 1rem;
+    background-color: black;
+    color: red;
+    font-weight: bolder;
+    border-radius: 5px;
+    position: absolute;
+    font-size: 1.5rem;
+}
 .key-labels{
     padding: 1rem;
     background-color: black;
@@ -411,13 +448,13 @@ html, body {
 }
 
 .hit-bet-key{
-     bottom: 10%;
+     bottom: 20%;
     left: 50%;
     transform: translateX(-50%);
 }
 
 .double-bet-key{
-     right: 26%;
+     right: 20%;
     top: 60%;
 }
 
