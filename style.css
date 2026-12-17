@@ -388,6 +388,7 @@ html, body {
     height: auto;
     display: block;
     object-fit: contain !important;
+    transform: scale(1.5);
 }
 
 .device-label{
@@ -444,18 +445,18 @@ html, body {
 
 .stay-bet-key{
     left: 26%;
-    top: 60%;
+    top: 70%;
 }
 
 .hit-bet-key{
-     bottom: 20%;
+     bottom: 10%;
     left: 50%;
     transform: translateX(-50%);
 }
 
 .double-bet-key{
      right: 20%;
-    top: 60%;
+    top: 70%;
 }
 
 
