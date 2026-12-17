@@ -256,14 +256,38 @@ function shuffleDeck(deck) {
 const deck = createDeck();
 // shuffleDeck(deck);
 
-// console.log("Deck is - ",deck[12].value);
 
- let deckStack  = [];
- for (d = 0 ; d < 8 ; d++){
-        deckStack.push(...createDeck());
-    }
+//  for (d = 0 ; d < 8 ; d++){
+//         deckStack.push(...createDeck());
+//     }
 
-shuffleDeck(deckStack);   
+// shuffleDeck(deckStack); 
+
+function loadCards(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveShoe() {
+  localStorage.setItem("deckStack", JSON.stringify(deckStack));
+  localStorage.setItem("spareDeck", JSON.stringify(spareDeck));
+}
+
+let deckStack = loadCards("deckStack");
+let spareDeck = loadCards("spareDeck");
+
+// Create and shuffle eight decks only the first time
+if (deckStack.length === 0 && spareDeck.length === 0) {
+  const eightDecks = Array.from({ length: 8 }, () => createDeck()).flat();
+  deckStack = shuffleDeck(eightDecks);
+  saveShoe();
+}
+
+
 
 newGame.onclick=()=>{
     // welcomeScreen.style.display = "none";
@@ -639,7 +663,7 @@ function drawPlayerCards() {
 
 
      document.addEventListener("keydown",(event)=>{
-      if (event.key.toLowerCase() === "s" || event.key === ",") {
+      if (event.key.toLowerCase() === "s" || event.key === "," || event.key === "Delete") {
         if(playersCards.length < 2 || gameFlag === false){
           return;
           }else{
@@ -678,7 +702,7 @@ function drawPlayerCards() {
      })
 
      document.addEventListener("keydown",(event)=>{
-       if (event.key.toLowerCase() === "d" || event.key === "/") {
+       if (event.key.toLowerCase() === "d" || event.key === "/" || event.key === "PageDown") {
           // console.log("Number of Players Cards are - ",playersCards.length);
         if(playersCards.length > 2 || playersCards.length > 2 || gameFlag === false){
           // alert("Cannot Double Down now!");
@@ -757,11 +781,13 @@ function drawPlayerCards() {
 
         playerScore = calculateHandScore(playersCards);
 
-        if(playerScore>21){
+        setTimeout(()=>{
+            if(playerScore>21){
           dealerLogic();
         }else{
            dealerTurn();
         }
+        },1000)      
        
 
      }
@@ -772,7 +798,7 @@ function drawPlayerCards() {
       })
 
       document.addEventListener("keydown",(event)=>{
-         if (event.key.toLowerCase() === "h" || event.key === ".") {
+         if (event.key.toLowerCase() === "h" || event.key === "." || event.key === "End") {
           if(playersCards.length < 2 || gameFlag === false){
             return;
           }else{
@@ -1298,8 +1324,10 @@ function dealerLogic() {
 
       gameFlag = false;
       betFlag = false;
-      
+
+spareDeck.push(...playersCards, ...dealersCards);
 }
+
 
 
 let ks = document.querySelectorAll(".ks");
@@ -1309,6 +1337,9 @@ let ks = document.querySelectorAll(".ks");
 
 
 function resetGame(){
+
+    // console.log("New Card Stack length is - ",spareDeck.length);
+    // console.log("Old Card Stack length is - ",deckStack.length);
     newStart.style.backgroundColor = "";
     mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";
@@ -1320,6 +1351,8 @@ function resetGame(){
     
     playerScore = 0;
     dealerScore = 0;
+
+
     playersCards = [];
     dealersCards = [];
 
@@ -1329,12 +1362,31 @@ function resetGame(){
     
     betAmount = 0;
 
-    deckStack = [];
-     for (d = 0 ; d < 8 ; d++){
-        deckStack.push(...createDeck());
-    }
+    // deckStack = [];
+    //  for (d = 0 ; d < 8 ; d++){
+    //     deckStack.push(...createDeck());
+    // }
 
-    shuffleDeck(deckStack);
+    // shuffleDeck(deckStack);
+
+    
+    
+    // if(deckStack.length < 20){
+    // deckStack = shuffle([...deckStack, ...spareDeck]);
+    // spareDeck = [];
+    // localStorage.setItem("deckStack",deckStack);
+    // localStorage.setItem("spareDeck",spareDeck);
+    // }
+
+    if (deckStack.length < 20) {
+          deckStack = shuffleDeck([...deckStack, ...spareDeck]);
+          spareDeck = [];
+        }
+
+saveShoe();
+
+
+
 
     dealersDrawBlock.replaceChildren(dealersTotalBlock);
     playersDrawBlock.replaceChildren(playersTotalBlock);
@@ -1418,9 +1470,9 @@ function gameStats(gameCount, playerWins, dealerWins, pushGames){
     }
 
     if(playerStreak > 0 && dealerStreak === 0){
-       streakWinner = `<h4 id="streak"><span class="streak">Streak [ PLAYER ] - ${playerStreak}</span></h4>`;
+       streakWinner = `<h4 id="streak"><span class="streak">Streak [ Player ] - ${playerStreak}</span></h4>`;
     }else if(dealerStreak > 0 && playerStreak === 0){
-      streakWinner = `<h4 id="streak"><span class="streak">Streak [ DEALER ] - ${dealerStreak}</span></h4>`;
+      streakWinner = `<h4 id="streak"><span class="streak">Streak [ Dealer ] - ${dealerStreak}</span></h4>`;
     }else{
       streakWinner = "";
     }
