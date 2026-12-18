@@ -1760,7 +1760,7 @@ function dealerLogic() {
   // A win returns the stake plus equal winnings; a push returns the stake.
   const payout = results.reduce((total, hand) => {
     if (hand.result === "WIN") return total + betAmount;
-    if (hand.result === "PUSH") return total + betAmount;
+    if (hand.result === "PUSH") return total;
     return total;
   }, 0);
 
