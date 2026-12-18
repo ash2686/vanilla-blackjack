@@ -19,10 +19,17 @@ let betAmount = 0;
 let clearBet = document.getElementById("clear-bet");
 
 let betFlag = false;
+let leftSplit = false;
+let rightSplit = false;
+let splitFlag = false;
+let standardGame = false;
 
 let hit = document.getElementById("hit");
 let stay = document.getElementById("stay");
 let double = document.getElementById("double");
+
+let split = document.getElementById("split");
+let insurance = document.getElementById("insurance");
 
 let gameStatus = document.getElementsByClassName("game-status")[0];
 let aceCount = 0;
@@ -184,8 +191,8 @@ if(wallet < 20){
     localStorage.removeItem("wallet");
 }
 
-const buttons = [stay, hit, double];
-    let names = ["STAY","HIT","DOUBLE"]
+const buttons = [stay, hit, double,insurance,split];
+    let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"]
 
         buttons.forEach((button,i) => {
         button.disabled = true;       
@@ -224,6 +231,7 @@ function emptyBalance(){
 // emptyBalance();
 // newStart.style.display = "none";
 // walletBlock.style.display = "none";
+// // ******************************************* DECK STACK LOGIC *******************************************
 
 function createDeck() {
   const suits = ['Hearts', 'Diamonds', 'Clubs', 'Spades'];
@@ -256,36 +264,36 @@ function shuffleDeck(deck) {
 const deck = createDeck();
 // shuffleDeck(deck);
 
+let deckStack = [];
+ for (d = 0 ; d < 8 ; d++){
+        deckStack.push(...createDeck());
+    }
 
-//  for (d = 0 ; d < 8 ; d++){
-//         deckStack.push(...createDeck());
-//     }
+shuffleDeck(deckStack); 
 
-// shuffleDeck(deckStack); 
+// function loadCards(key) {
+//   try {
+//     const saved = JSON.parse(localStorage.getItem(key) ?? "[]");
+//     return Array.isArray(saved) ? saved : [];
+//   } catch {
+//     return [];
+//   }
+// }
 
-function loadCards(key) {
-  try {
-    const saved = JSON.parse(localStorage.getItem(key) ?? "[]");
-    return Array.isArray(saved) ? saved : [];
-  } catch {
-    return [];
-  }
-}
+// function saveShoe() {
+//   localStorage.setItem("deckStack", JSON.stringify(deckStack));
+//   localStorage.setItem("spareDeck", JSON.stringify(spareDeck));
+// }
 
-function saveShoe() {
-  localStorage.setItem("deckStack", JSON.stringify(deckStack));
-  localStorage.setItem("spareDeck", JSON.stringify(spareDeck));
-}
+// let deckStack = loadCards("deckStack");
+// let spareDeck = loadCards("spareDeck");
 
-let deckStack = loadCards("deckStack");
-let spareDeck = loadCards("spareDeck");
-
-// Create and shuffle eight decks only the first time
-if (deckStack.length === 0 && spareDeck.length === 0) {
-  const eightDecks = Array.from({ length: 8 }, () => createDeck()).flat();
-  deckStack = shuffleDeck(eightDecks);
-  saveShoe();
-}
+// // Create and shuffle eight decks only the first time
+// if (deckStack.length === 0 && spareDeck.length === 0) {
+//   const eightDecks = Array.from({ length: 8 }, () => createDeck()).flat();
+//   deckStack = shuffleDeck(eightDecks);
+//   saveShoe();
+// }
 
 
 
@@ -307,6 +315,9 @@ closeCashier.addEventListener("click",()=>{
 
 
 // }
+// ******************************************* END OF DECK STACK *******************************************
+
+// ******************************************* BUY CHIPS LOGIC *******************************************
 
 for( let i = 0; i< moneyAmount.length; i++){
     moneyAmount[i].addEventListener("click",()=>{
@@ -366,6 +377,12 @@ for( let i = 0; i< moneyAmount.length; i++){
         } 
 
 // function gameLogic(wallet){ 
+
+// ******************************************* END OF BUY CHIPS LOGIC *******************************************
+
+
+ // ************************************** SELECT BET  **************************************   
+
 
 let bets = document.querySelectorAll(".select-bet");
 let maxBet = 10000;
@@ -440,6 +457,14 @@ let maxBet = 10000;
             betFlag = true;
   }
 
+
+ // ************************************** END OF SELECT BET  **************************************   
+ 
+
+
+// ************************************** PLACE BET LOGIC **************************************   
+
+
  placeBet.onclick = ()=>{
                  betPlaced();
 }    
@@ -469,11 +494,14 @@ function betPlaced(){
                     newStart.disabled = true;
                     lockBet.play();
                     lockBet.currentTime = 0;
-                    const buttons = [stay, hit, double];
-                    buttons.forEach((button) => {
-                    button.disabled = true;                    
-                    button.classList.add("hold");
-                    });
+                    const buttons = [stay, hit, double,insurance,split];
+                    let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
+                    buttons.forEach((button,i) => {
+                    button.disabled = true;  
+                    button.classList.add("hold");     
+                    });                   
+                    
+                   
 
                 placeBet.disabled = true;
             
@@ -515,7 +543,7 @@ document.addEventListener('keydown', function(event) {
   }
 });
 
-
+// =================================================== END OF PLACING BET ================================================
 
 function reGame(){
   betFlag = true;
@@ -570,8 +598,9 @@ function clearGameBets(){
     betAmount = 0;
 }
 
-
+// ***************************************************** Draw Players Cards ***************************************************** 
 function drawPlayerCards() {
+  console.log("Deck Stack has -", deckStack.length)
   let playersCard1 = deckStack.pop();
   let playersCard2 = deckStack.pop();  
   // let playersCard1 = {suit:"Hearts", rank:"6",value:6};
@@ -626,15 +655,20 @@ function drawPlayerCards() {
          let playerBJ = playersCards.length === 2 && playerScore === 21;
         // console.log("Is it a Players blackjack - ",playerBJ)
         if(playerBJ){
-       let names = ["STAY","HIT","DOUBLE"]
 
-        buttons.forEach((button,i) => {
-         button.innerHTML = "";
+          const buttons = [stay, hit, double, insurance, split];
+                    let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
+                    buttons.forEach((button,i) => {
+                      button.innerHTML = "";
+                    button.disabled = true; 
+                    button.textContent = names[i]; 
+                    button.classList.add("hold");     
+                    }); 
 
-        button.disabled = true;
-        button.textContent = names[i];
-        button.classList.add("hold");       
-        });
+      
+       
+
+     
          
         pbjFlag = true;
         // setTimeout(()=>{
@@ -653,7 +687,11 @@ function drawPlayerCards() {
 
 
 
+// ***************************************************** End Draw Players Cards *****************************************************
 
+// ***************************************************** STAY DOUBLE AND HIT *****************************************************
+
+// ***************************************************** STAY TABLE *****************************************************
 
      stay.addEventListener("click",()=>{
 
@@ -674,13 +712,29 @@ function drawPlayerCards() {
 
 
      function stayTable(){
-
             buttonPress.play();
         buttonPress.currentTime = 0;
-        const buttons = [stay, hit, double];
+        let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
 
+      if(splitFlag && leftSplit){
+        leftSplit = false;
+        rightSplit = true;
+        gameStatus.textContent = "RIGHT SPLIT IN PROGRESS";
+        clearFade(split2Block);
+        fadeOut(split1Block);
+      }else if(splitFlag && rightSplit){
+        leftSplit = false;
+        rightSplit = false;
+        gameStatus.textContent = "DEALERS TURN";
 
+        clearFade(split1Block);
+      }
+        
 
+        if(leftSplit === false && rightSplit === false){
+          dealerTurn();
+        const buttons = [stay, hit, double,insurance,split];
+        // let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];  
         buttons.forEach((button) => {
         const icon = document.createElement("i");
         icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
@@ -690,12 +744,13 @@ function drawPlayerCards() {
         button.appendChild(icon);
         button.classList.add("hold");
         });
+      }
 
-        dealerTurn();
+        
 
      }
 
-
+// ***************************************************** DOUBLE TABLE *****************************************************
 
      double.addEventListener("click",()=>{          
         doubleTable();      
@@ -718,16 +773,105 @@ function drawPlayerCards() {
         buttonPress.play();
         buttonPress.currentTime = 0;
             playersTotal = 0;
-            // doubleFlag =  true;
-            const buttons = [stay, hit, double];
-            doubleBet = true;
 
-        if(doubleBet && (wallet < betAmount)){
+             if(doubleBet && (wallet < betAmount)){
           alert("Not possible, you dont have enough balance");
           doubleBet = false;
           return;
         }
+        
+        if(!leftSplit && !rightSplit){
+        placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
+        wallet -= betAmount;
+        betAmount += betAmount;
+        rebetAmount = betAmount;
+        walletDisplay.textContent = `$${wallet}`;        
+        }
 
+
+        if(splitFlag && leftSplit){
+
+          betAmount = betAmount + (betAmount / 2);
+          placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount}</h2>`;
+        wallet -= betAmount;
+        // betAmount += betAmount;
+        rebetAmount = betAmount - (betAmount * 2);
+        walletDisplay.textContent = `$${wallet}`;  
+
+
+                    leftSplitTotal = 0;
+           gameStatus.textContent = "DOUBLED ON LEFT SPLIT";
+            // leftSplitTotal = 0;
+            let nextCard = deckStack.pop();
+
+             split1Hand.push(nextCard);
+        let card = document.createElement("div");
+        card.classList.add("card-specs","split-view");
+         setTimeout(()=>{
+          draw.play();
+          draw.currentTime = 0;
+        },500)
+         if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+        card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+
+
+         card.innerHTML = `<h4>${split1Hand[split1Hand.length-1].suit}</h4><h1>${split1Hand[split1Hand.length-1].rank}</h1>`;
+        split1Block.appendChild(card);
+        split1Hand.forEach((card,i)=>{
+          
+          leftSplitTotal += card.value;
+          let dealtCards = split1Hand.slice(0, i+1);
+          let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount > 0) {
+      let baseTotal = leftSplitTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));
+      }
+      
+      document.getElementById("left-total").textContent = possibleTotals.join("/");
+    } else {
+      document.getElementById("left-total").textContent = leftSplitTotal;
+    }
+  })
+  
+  leftSplitTotal = calculateHandScore(split1Hand);
+
+         leftSplit = false;
+          rightSplit = true;
+            fadeOut(split1Block);
+          clearFade(split2Block);
+
+        //     const buttons = [stay, hit, double];
+        // doubleBet = true;
+        // buttons.forEach((button,i) => {
+        // button.disabled = false;
+        // button.textContent = buttons[i].toUpperCase();
+        // });
+
+        if(leftSplitTotal > 21){
+          gameStatus.textContent = "LEFT SPLIT BUSTED! RIGHT SPLIT IN ACITON"
+          leftSplit = false;
+          rightSplit = true;
+          split1Block.style.backgroundColor = "red";
+          fadeOut(split1Block);
+          clearFade(split2Block);
+        }
+
+        }else if(splitFlag && rightSplit){
+          betAmount = betAmount + (betAmount / 2);
+          placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount}</h2>`;
+        wallet -= betAmount;
+        // betAmount += betAmount;
+        rebetAmount = betAmount - (betAmount * 2);
+        walletDisplay.textContent = `$${wallet}`; 
+                        const buttons = [stay, hit, double,insurance,split];
+        doubleBet = true;
         buttons.forEach((button) => {
         const icon = document.createElement("i");
         icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
@@ -736,15 +880,82 @@ function drawPlayerCards() {
         button.innerHTML = "";
         button.appendChild(icon);
         button.classList.add("hold");
-
         });
+              rightSplitTotal = 0;
+      gameStatus.textContent = "RIGHT SPLIT IN PROGRESS"; 
+ let nextCard = deckStack.pop();
 
-        placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
-        wallet -= betAmount;
-        betAmount += betAmount;
-        rebetAmount = betAmount;
-        walletDisplay.textContent = `$${wallet}`;
+             split2Hand.push(nextCard);
+        let card = document.createElement("div");
+         setTimeout(()=>{
+          draw.play();
+          draw.currentTime = 0;
+        },500)
+        card.classList.add("card-specs","split-view");
+         if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+        card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
 
+
+         card.innerHTML = `<h4>${split2Hand[split2Hand.length-1].suit}</h4><h1>${split2Hand[split2Hand.length-1].rank}</h1>`;
+        split2Block.appendChild(card);
+        
+        split2Hand.forEach((card,i)=>{
+          
+          rightSplitTotal += card.value
+
+    let dealtCards = split2Hand.slice(0, i+1);
+    let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount > 0) {
+      let baseTotal = rightSplitTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));
+      }
+      
+      document.getElementById("right-total").textContent = possibleTotals.join("/");
+    } else {
+      document.getElementById("right-total").textContent = rightSplitTotal;
+    }
+  })
+  
+  rightSplitTotal = calculateHandScore(split2Hand);
+
+        
+        setTimeout(()=>{
+            if(rightSplitTotal > 21){
+          leftSplit = false;
+          rightSplit = false;
+          clearFade(split1Block);
+          split1Block.style.backgroundColor = "red";
+          dealerTurn();
+        }else{
+          clearFade(split1Block);
+          dealerTurn();
+        }
+        },1000)
+        
+
+
+
+
+
+        }else{
+                        const buttons = [stay, hit, double,insurance,split];
+        doubleBet = true;
+        buttons.forEach((button) => {
+        const icon = document.createElement("i");
+        icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
+
+        button.disabled = true;
+        button.innerHTML = "";
+        button.appendChild(icon);
+        button.classList.add("hold");
+        });
         let nextCard = deckStack.pop();
         // let nextCard = {suit:"Hearts", rank:"10",value:10};
         playersCards.push(nextCard);
@@ -789,9 +1000,19 @@ function drawPlayerCards() {
         }
         },1000)      
        
-
+      }
      }
   
+// ***************************************************** HIT TABLE *****************************************************
+
+
+ let split1Hand = [];
+   let split2Hand = [];
+
+    let split1Block = document.createElement("div");
+   let split2Block = document.createElement("div");
+    let  leftSplitTotal = 0, rightSplitTotal=0;
+
 
      hit.addEventListener("click",()=>{
       hitTable();
@@ -811,6 +1032,131 @@ function drawPlayerCards() {
       buttonPress.play();
         buttonPress.currentTime = 0;
         double.disabled = true;
+
+
+        if(splitFlag && leftSplit){
+          leftSplitTotal = 0;
+           gameStatus.textContent = "LEFT SPLIT IN PROGRESS";
+            // leftSplitTotal = 0;
+            let nextCard = deckStack.pop();
+
+             split1Hand.push(nextCard);
+        let card = document.createElement("div");
+        card.classList.add("card-specs","split-view");
+         setTimeout(()=>{
+          draw.play();
+          draw.currentTime = 0;
+        },500)
+         if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+        card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+
+
+         card.innerHTML = `<h4>${split1Hand[split1Hand.length-1].suit}</h4><h1>${split1Hand[split1Hand.length-1].rank}</h1>`;
+        split1Block.appendChild(card);
+        split1Hand.forEach((card,i)=>{
+          
+          leftSplitTotal += card.value;
+          let dealtCards = split1Hand.slice(0, i+1);
+          let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount > 0) {
+      let baseTotal = leftSplitTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));
+      }
+      
+      document.getElementById("left-total").textContent = possibleTotals.join("/");
+    } else {
+      document.getElementById("left-total").textContent = leftSplitTotal;
+    }
+  })
+  
+  leftSplitTotal = calculateHandScore(split1Hand);
+
+     
+
+        if(leftSplitTotal > 21){
+          gameStatus.textContent = "LEFT SPLIT BUSTED! RIGHT SPLIT IN ACITON"
+          leftSplit = false;
+          rightSplit = true;
+          split1Block.style.backgroundColor = "red";
+          fadeOut(split1Block);
+          clearFade(split2Block);
+        }
+
+
+
+
+
+}else if(splitFlag && rightSplit){
+       rightSplitTotal = 0;
+      gameStatus.textContent = "RIGHT SPLIT IN PROGRESS"; 
+ let nextCard = deckStack.pop();
+
+             split2Hand.push(nextCard);
+        let card = document.createElement("div");
+         setTimeout(()=>{
+          draw.play();
+          draw.currentTime = 0;
+        },500)
+        card.classList.add("card-specs","split-view");
+         if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+        card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+
+
+         card.innerHTML = `<h4>${split2Hand[split2Hand.length-1].suit}</h4><h1>${split2Hand[split2Hand.length-1].rank}</h1>`;
+        split2Block.appendChild(card);
+        
+        split2Hand.forEach((card,i)=>{
+          
+          rightSplitTotal += card.value
+
+    let dealtCards = split2Hand.slice(0, i+1);
+    let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount > 0) {
+      let baseTotal = rightSplitTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));
+      }
+      
+      document.getElementById("right-total").textContent = possibleTotals.join("/");
+    } else {
+      document.getElementById("right-total").textContent = rightSplitTotal;
+    }
+  })
+  
+  rightSplitTotal = calculateHandScore(split2Hand);
+
+     
+
+        if(rightSplitTotal > 21){
+          leftSplit = false;
+          rightSplit = false;
+          clearFade(split1Block);
+          split2Block.style.backgroundColor = "red";
+          dealerTurn();
+        }
+
+
+
+
+
+
+
+
+
+}else{
         playersTotal = 0;
         let nextCard = deckStack.pop();
 
@@ -857,6 +1203,193 @@ function drawPlayerCards() {
           dealerLogic();
         }
      }
+    }
+
+ // ***************************************************** END of STAY DOUBLE AND HIT *****************************************************    
+
+ // ***************************************************** SPLIT AND INSURANCE *****************************************************
+ split.addEventListener("click",()=>{
+   splitFlag = true;
+   split.disabled  = true;
+
+      if(splitFlag && (wallet < betAmount)){
+          alert("Not possible, you dont have enough balance");
+          splitFlag = false;
+          return;
+        }
+            
+        placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
+        wallet -= betAmount;
+        betAmount += betAmount;
+        rebetAmount = betAmount;
+        walletDisplay.textContent = `$${wallet}`;
+
+
+   let splitCard1 = playersCards[0];
+   let splitCard2 = playersCards[1];
+
+  
+   split1Hand.push(splitCard1);
+   split2Hand.push(splitCard2);
+   playersDrawBlock.replaceChildren();
+  
+   playersDrawBlock.appendChild(split1Block);
+   playersDrawBlock.appendChild(split2Block);
+   
+  //  playersDrawBlock.classList.add("split-layout");
+  split1Block.classList.add("split-one");
+   split2Block.classList.add("split-two");
+
+    let splitScore1 = document.createElement("div");
+    splitScore1.innerHTML = `<h3>Split Score 1</h3><h3 id="left-total">-</h3>`;
+    split1Block.appendChild(splitScore1);
+    splitScore1.classList.add("split-1");
+
+    let splitScore2 = document.createElement("div");
+    splitScore2.innerHTML = `<h3>Split Score 2</h3><h3 id="right-total">-</h3>`;
+    split2Block.appendChild(splitScore2);
+    splitScore2.classList.add("split-1");
+    
+    for(let i=0;i<playersCards.length;i++){
+      let card = document.createElement("div");
+    card.classList.add("card-specs","split-view");
+    if(split1Hand.some(item=>item.suit === "Hearts") || split1Hand.some(item=>item.suit === "Diamonds")){
+      card.style.color = "red";
+    }else{
+           card.style.color = "black";
+        }
+    card.innerHTML = `<h4>${playersCards[i].suit}</h4><h1>${playersCards[i].rank}</h1>`;
+    if(i===0){
+    split1Block.appendChild(card);
+    }else{
+      split2Block.appendChild(card);
+    }
+    }
+
+    leftSplit = true;
+    rightSplit = false;
+     let i = 0;
+     let interval = setInterval(()=>{
+      let nextCard = deckStack.pop();
+
+      if(i === 0){
+
+        split1Hand.push(nextCard);
+        let card = document.createElement("div");
+         setTimeout(()=>{
+          draw.play();
+          draw.currentTime = 0;
+        },500)
+        card.classList.add("card-specs","split-view");
+         if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+        card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+        card.innerHTML = `<h4>${split1Hand[split1Hand.length-1].suit}</h4><h1>${split1Hand[split1Hand.length-1].rank}</h1>`;
+        split1Block.appendChild(card);
+
+                split1Hand.forEach((card,i)=>{
+          
+          leftSplitTotal += card.value
+
+    let dealtCards = split1Hand.slice(0, i+1);
+    let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount > 0) {
+      let baseTotal = leftSplitTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));
+      }
+      
+      document.getElementById("left-total").textContent = possibleTotals.join("/");
+    } else {
+      document.getElementById("left-total").textContent = leftSplitTotal;
+    }
+  })
+  
+  leftSplitTotal = calculateHandScore(split1Hand);
+  i++;
+
+      } else{
+        split2Hand.push(nextCard);
+        let card = document.createElement("div");
+         setTimeout(()=>{
+          draw.play();
+          draw.currentTime = 0;
+        },500)
+        card.classList.add("card-specs","split-view");
+         if(nextCard.suit === "Hearts" || nextCard.suit === "Diamonds"){
+        card.style.color = "red";
+        }else{
+           card.style.color = "black";
+        }
+        card.innerHTML = `<h4>${split2Hand[split2Hand.length-1].suit}</h4><h1>${split2Hand[split2Hand.length-1].rank}</h1>`;
+        split2Block.appendChild(card);
+
+                split2Hand.forEach((card,i)=>{
+          
+          rightSplitTotal += card.value
+
+    let dealtCards = split2Hand.slice(0, i+2);
+    let aceCount = dealtCards.filter(c => c.rank === "A").length;
+
+    if (aceCount > 0) {
+      let baseTotal = rightSplitTotal - (aceCount * 10); // All Aces counted as 1
+      let possibleTotals = [];
+
+      for (let a = 0; a <= aceCount; a++) {
+        possibleTotals.push(baseTotal + (a * 10));
+      }
+      
+      document.getElementById("right-total").textContent = possibleTotals.join("/");
+    } else {
+      document.getElementById("right-total").textContent = rightSplitTotal;
+    }
+  })
+  
+  rightSplitTotal = calculateHandScore(split2Hand);
+      i++;
+      }
+    
+
+      if(i===2){
+        clearInterval(interval);
+        
+        fadeOut(split2Block);
+        gameStatus.textContent = "LEFT SPLIT IN PROGRESS!"
+      }
+
+     },1000)
+    
+  
+    
+
+ })
+
+function fadeOut(x){
+//  setTimeout(()=>{
+      let cards = x.querySelectorAll("div");
+      cards.forEach(card=>card.style.backgroundImage ="linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5))" )
+      x.style.backgroundImage = "linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5))";
+
+  // },1000)
+
+
+}
+
+
+function clearFade(x){
+    let cards = x.querySelectorAll("div");
+      cards.forEach(card=>card.style.backgroundImage ="none")
+      x.style.backgroundImage = "none";
+  }
+
+ // ***************************************************** END  SPLIT AND INSURANCE *****************************************************
+
+// ***************************************************** CALCULATE SCORE ***************************************************** 
 
 function calculateHandScore(hand) {
   let score = 0;
@@ -904,7 +1437,9 @@ if(dealerFlag){
 }    
   return score;
 }
+// ***************************************************** END OF CALCULATE SCORE ***************************************************** 
 
+// ***************************************************** DRAW DEALERS CARD  ***************************************************** 
    
 function drawDealerCards() {
   let dealersCard1 = deckStack.pop();
@@ -966,7 +1501,7 @@ function drawDealerCards() {
     if (j > dealersCards.length) {
       clearInterval(interval);
 
-      const buttons = [stay, hit, double];
+            const buttons = [stay, hit, double,insurance,split];
                     buttons.forEach((button) => {
                     button.disabled = false;                    
                     button.classList.remove("hold");
@@ -989,6 +1524,9 @@ function drawDealerCards() {
 
  
 }
+
+// ***************************************************** END OF DRAW DEALERS CARD  ***************************************************** 
+
 let counter = 0;
 
 
@@ -1110,6 +1648,132 @@ function dealerLogic() {
     localStorage.setItem("gc",gameCount);
     let playerBJ = playersCards.length === 2 && playerScore === 21;
     let dealerBJ = dealersCards.length === 2 && dealerScore === 21;
+
+
+
+    if(splitFlag){
+       const hands = [
+    { name: "Left", cards: split1Hand },
+    { name: "Right", cards: split2Hand }
+  ];
+
+  const results = hands.map((hand,i) => {
+    const score = calculateHandScore(hand.cards);
+
+    if (score > 21) {
+      if(i===0){
+        split1Block.style.backgroundColor = "red";
+         dealerWins += 1;  
+        localStorage.setItem("dw",dealerWins);
+        
+        dealerStreak++;
+        localStorage.setItem("dealerStreak",dealerStreak);
+        playerStreak = 0;
+        localStorage.setItem("playerStreak",playerStreak);
+         if(dealerStreak > highDealerS){
+          highDealerS = dealerStreak;
+          localStorage.setItem("highDealerS",highDealerS);
+        }
+      }else{
+           dealerWins += 1;  
+        localStorage.setItem("dw",dealerWins);
+        
+        dealerStreak++;
+        localStorage.setItem("dealerStreak",dealerStreak);
+        playerStreak = 0;
+        localStorage.setItem("playerStreak",playerStreak);
+         if(dealerStreak > highDealerS){
+          highDealerS = dealerStreak;
+          localStorage.setItem("highDealerS",highDealerS);
+        }
+        split2Block.style.backgroundColor = "red";
+      }
+      return { ...hand, score, result: "LOSE" };
+    } else if (dealerScore > 21 || score > dealerScore) {
+      if(i===0){
+         playerWins += 1;
+        localStorage.setItem("pw",playerWins);
+        playerStreak++;
+        localStorage.setItem("playerStreak",playerStreak);
+        dealerStreak = 0;
+        localStorage.setItem("dealerStreak",dealerStreak);
+         if(playerStreak > highPlayerS){
+          highPlayerS = playerStreak;
+          localStorage.setItem("highPlayerS",highPlayerS);
+        }
+        split1Block.style.backgroundColor = "green"
+      }else{
+          playerWins += 1;
+        localStorage.setItem("pw",playerWins);
+        playerStreak++;
+        localStorage.setItem("playerStreak",playerStreak);
+        dealerStreak = 0;
+        localStorage.setItem("dealerStreak",dealerStreak);
+         if(playerStreak > highPlayerS){
+          highPlayerS = playerStreak;
+          localStorage.setItem("highPlayerS",highPlayerS);
+        }
+        split2Block.style.backgroundColor = "green"
+      }
+      return { ...hand, score, result: "WIN" };
+    }else if(score === dealerScore) {
+      if(i===0){
+        split1Block.style.backgroundColor = "orange"
+      }else{
+        split2Block.style.backgroundColor = "orange"
+      }
+      return { ...hand, score, result: "PUSH" };
+    }else{
+    
+    if(i===0){
+         dealerWins += 1;  
+        localStorage.setItem("dw",dealerWins);
+        
+        dealerStreak++;
+        localStorage.setItem("dealerStreak",dealerStreak);
+        playerStreak = 0;
+        localStorage.setItem("playerStreak",playerStreak);
+         if(dealerStreak > highDealerS){
+          highDealerS = dealerStreak;
+          localStorage.setItem("highDealerS",highDealerS);
+        }
+        split1Block.style.backgroundColor = "red"
+      }else{
+           dealerWins += 1;  
+        localStorage.setItem("dw",dealerWins);
+        
+        dealerStreak++;
+        localStorage.setItem("dealerStreak",dealerStreak);
+        playerStreak = 0;
+        localStorage.setItem("playerStreak",playerStreak);
+         if(dealerStreak > highDealerS){
+          highDealerS = dealerStreak;
+          localStorage.setItem("highDealerS",highDealerS);
+        }
+        split2Block.style.backgroundColor = "red"
+      }
+    return { ...hand, score, result: "LOSE" };
+    }
+  });
+
+  // Each split hand uses the original bet amount.
+  // A win returns the stake plus equal winnings; a push returns the stake.
+  const payout = results.reduce((total, hand) => {
+    if (hand.result === "WIN") return total + betAmount;
+    if (hand.result === "PUSH") return total + betAmount;
+    return total;
+  }, 0);
+
+  wallet += payout;
+
+  gameStatus.textContent = results
+    .map(hand => `${hand.name}: ${hand.result} (${hand.score})`)
+    .join(" | ");
+
+  // placedBet.textContent = `Split round payout: $${payout}`;
+  placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${payout}</h2>`;
+}
+    else{
 
 
     if (playerBJ && dealerBJ) {
@@ -1288,7 +1952,7 @@ function dealerLogic() {
 
     walletDisplay.textContent = `$${wallet}`;
     localStorage.setItem("wallet", wallet);
-
+  }
     if(wallet < 20){
       setTimeout(()=>{
         gameOver.play();
@@ -1310,7 +1974,7 @@ function dealerLogic() {
     newStart.disabled = false;
     newStart.style.backgroundColor = "transparent";
 
-  const buttons = [stay, hit, double];
+      const buttons = [stay, hit, double,insurance,split];
 
         buttons.forEach((button) => {
         const icon = document.createElement("i");
@@ -1324,8 +1988,12 @@ function dealerLogic() {
 
       gameFlag = false;
       betFlag = false;
+      splitFlag = false;
+      leftSplit = false;
+      rightSplit = false;
+      
 
-spareDeck.push(...playersCards, ...dealersCards);
+// spareDeck.push(...playersCards, ...dealersCards);
 }
 
 
@@ -1338,11 +2006,13 @@ let ks = document.querySelectorAll(".ks");
 
 function resetGame(){
 
-    console.log("New Card Stack length is - ",spareDeck.length);
-    console.log("Old Card Stack length is - ",deckStack.length);
+    // console.log("New Card Stack length is - ",spareDeck.length);
+    // console.log("Old Card Stack length is - ",deckStack.length);
     newStart.style.backgroundColor = "";
     mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";
+    split1Block.style.backgroundColor = "white";
+    split2Block.style.backgroundColor = "white";
     // betFlag = false;
 
     clearBet.disabled = false;
@@ -1355,6 +2025,8 @@ function resetGame(){
 
     playersCards = [];
     dealersCards = [];
+    split1Hand = [];
+    split2Hand = [];
 
     reBet.disabled = false;
     
@@ -1378,13 +2050,18 @@ function resetGame(){
     // localStorage.setItem("spareDeck",spareDeck);
     // }
 
-    if (deckStack.length < 20) {
-          deckStack = shuffleDeck([...deckStack, ...spareDeck]);
-          spareDeck = [];
-          gameStats.textContent = "Shoe Shuffled!!";
-        }
+    // if (deckStack.length < 20) {
+    //       deckStack = shuffleDeck([...deckStack, ...spareDeck]);
+    //       spareDeck = [];
+    //       gameStats.textContent = "Shoe Shuffled!!";
+    //     }
 
-saveShoe();
+     deckStack = [];
+     for (d = 0 ; d < 8 ; d++){
+        deckStack.push(...createDeck());
+    }     
+    shuffleDeck(deckStack);
+// saveShoe();
 
 
 
@@ -1392,10 +2069,15 @@ saveShoe();
     dealersDrawBlock.replaceChildren(dealersTotalBlock);
     playersDrawBlock.replaceChildren(playersTotalBlock);
 
+    split1Block.replaceChildren("");
+    split2Block.replaceChildren("")
+
     // dealersTotalBlock.innerHTML = `<h4>Dealers Total</h4><h2>-</h2>`;
     // playersTotalBlock.innerHTML = `<h4>Players Total</h4><h2>-</h2>`;
     playersTotal = 0;
     dealersTotal = 0;
+    leftSplitTotal = 0;
+    rightSplitTotal = 0;
     dealersTotalH2.textContent = "-";
     playersTotalH2.textContent = "-";
 
@@ -1410,8 +2092,8 @@ saveShoe();
     walletBlock.style.color = "black";
     walletBlock.style.backgroundColor = "white"
 
-    const buttons = [stay, hit, double];
-    let names = ["STAY","HIT","DOUBLE"]
+        const buttons = [stay, hit, double,insurance,split];
+        let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
 
         buttons.forEach((button,i) => {
         // button.replaceChild(KS[i]);
