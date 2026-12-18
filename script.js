@@ -191,8 +191,8 @@ if(wallet < 20){
     localStorage.removeItem("wallet");
 }
 
-const buttons = [stay, hit, double,insurance,split];
-    let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"]
+const buttons = [stay, hit, double,split];
+    let names = ["STAY","HIT","DOUBLE","SPLIT"]
 
         buttons.forEach((button,i) => {
         button.disabled = true;       
@@ -494,8 +494,8 @@ function betPlaced(){
                     newStart.disabled = true;
                     lockBet.play();
                     lockBet.currentTime = 0;
-                    const buttons = [stay, hit, double,insurance,split];
-                    let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
+                    const buttons = [stay, hit, double,split];
+                    let names = ["STAY","HIT","DOUBLE","SPLIT"];
                     buttons.forEach((button,i) => {
                     button.disabled = true;  
                     button.classList.add("hold");     
@@ -656,8 +656,8 @@ function drawPlayerCards() {
         // console.log("Is it a Players blackjack - ",playerBJ)
         if(playerBJ){
 
-          const buttons = [stay, hit, double, insurance, split];
-                    let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
+          const buttons = [stay, hit, double, split];
+                    let names = ["STAY","HIT","DOUBLE","SPLIT"];
                     buttons.forEach((button,i) => {
                       button.innerHTML = "";
                     button.disabled = true; 
@@ -733,7 +733,7 @@ function drawPlayerCards() {
 
         if(leftSplit === false && rightSplit === false){
           dealerTurn();
-        const buttons = [stay, hit, double,insurance,split];
+        const buttons = [stay, hit, double,split];
         // let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];  
         buttons.forEach((button) => {
         const icon = document.createElement("i");
@@ -870,7 +870,7 @@ function drawPlayerCards() {
         // betAmount += betAmount;
         rebetAmount = betAmount - (betAmount * 2);
         walletDisplay.textContent = `$${wallet}`; 
-                        const buttons = [stay, hit, double,insurance,split];
+                        const buttons = [stay, hit, double,split];
         doubleBet = true;
         buttons.forEach((button) => {
         const icon = document.createElement("i");
@@ -945,7 +945,7 @@ function drawPlayerCards() {
 
 
         }else{
-                        const buttons = [stay, hit, double,insurance,split];
+                        const buttons = [stay, hit, double,split];
         doubleBet = true;
         buttons.forEach((button) => {
         const icon = document.createElement("i");
@@ -1145,11 +1145,11 @@ function drawPlayerCards() {
           rightSplit = false;
           clearFade(split1Block);
           split2Block.style.backgroundColor = "red";
-          dealerTurn();
+          
         }
 
 
-
+dealerTurn();
 
 
 
@@ -1501,7 +1501,7 @@ function drawDealerCards() {
     if (j > dealersCards.length) {
       clearInterval(interval);
 
-            const buttons = [stay, hit, double,insurance,split];
+            const buttons = [stay, hit, double,split];
                     buttons.forEach((button) => {
                     button.disabled = false;                    
                     button.classList.remove("hold");
@@ -1974,7 +1974,7 @@ function dealerLogic() {
     newStart.disabled = false;
     newStart.style.backgroundColor = "transparent";
 
-      const buttons = [stay, hit, double,insurance,split];
+      const buttons = [stay, hit, double,split];
 
         buttons.forEach((button) => {
         const icon = document.createElement("i");
@@ -2092,13 +2092,15 @@ function resetGame(){
     walletBlock.style.color = "black";
     walletBlock.style.backgroundColor = "white"
 
-        const buttons = [stay, hit, double,insurance,split];
-        let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
+        const buttons = [stay, hit, double,split];
+        let names = ["STAY","HIT","DOUBLE","SPLIT"];
 
         buttons.forEach((button,i) => {
         // button.replaceChild(KS[i]);
         button.textContent = names[i];
+        if(button.querySelector('span') !== null){
         button.appendChild(ks[i]);
+        }
         button.disabled = true;
         button.classList.add("hold");
         
