@@ -903,12 +903,12 @@ button:active{
     border-radius: 10px;
 }
 
-#insurance{
+/* #insurance{
     width: 6rem;
     height: 6rem;
     border-radius: 50%;
     font-size: .7rem;
-}
+} */
 
 .ks{
     position: absolute;
@@ -1248,8 +1248,8 @@ margin: 0 .5rem;
 
 
 .card-specs.split-view{
-    width: 5.5rem;
-    height: 7rem;
+    width: 6rem;
+    height: 8rem;
     border: 1px solid black;
     border-radius: 5px;
     display: flex;
