@@ -121,6 +121,14 @@ let gameSound = document.getElementById("game-sound");
 let keysIcon = document.getElementById("keys-icon");
 let quickGameBlock = document.querySelector(".quick-game");
 
+
+ let split1Hand = [];
+   let split2Hand = [];
+
+    let split1Block = document.createElement("div");
+   let split2Block = document.createElement("div");
+    let  leftSplitTotal = 0, rightSplitTotal=0;
+
 // console.log(quickGameBlock.style.display === "none");
 
 keysIcon.addEventListener("click",()=>{
@@ -662,7 +670,7 @@ function drawPlayerCards() {
                       button.innerHTML = "";
                     button.disabled = true; 
                     button.textContent = names[i]; 
-                    button.classList.add("hold");     
+                    button.classList.add("hold");
                     }); 
 
       
@@ -732,7 +740,7 @@ function drawPlayerCards() {
         
 
         if(leftSplit === false && rightSplit === false){
-          dealerTurn();
+          // dealerTurn();
         const buttons = [stay, hit, double,split];
         // let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];  
         buttons.forEach((button) => {
@@ -744,6 +752,11 @@ function drawPlayerCards() {
         button.appendChild(icon);
         button.classList.add("hold");
         });
+
+
+        setTimeout(()=>{
+            dealerTurn();
+          },1000); 
       }
 
         
@@ -1006,12 +1019,6 @@ function drawPlayerCards() {
 // ***************************************************** HIT TABLE *****************************************************
 
 
- let split1Hand = [];
-   let split2Hand = [];
-
-    let split1Block = document.createElement("div");
-   let split2Block = document.createElement("div");
-    let  leftSplitTotal = 0, rightSplitTotal=0;
 
 
      hit.addEventListener("click",()=>{
@@ -1145,11 +1152,14 @@ function drawPlayerCards() {
           rightSplit = false;
           clearFade(split1Block);
           split2Block.style.backgroundColor = "red";
-          
+
+          setTimeout(()=>{
+            dealerTurn();
+          },1000);         
         }
 
 
-dealerTurn();
+// dealerTurn();
 
 
 
@@ -1208,7 +1218,25 @@ dealerTurn();
  // ***************************************************** END of STAY DOUBLE AND HIT *****************************************************    
 
  // ***************************************************** SPLIT AND INSURANCE *****************************************************
+
+
+document.addEventListener("keydown",(event)=>{
+    // preventDefault();
+    if (event.key.toLowerCase() === "w"){
+
+      if(!splitFlag){
+        splitTable();
+      }else{
+        return;
+      }
+    }
+})
+
  split.addEventListener("click",()=>{
+  splitTable();
+ })
+
+function splitTable(){
    splitFlag = true;
    split.disabled  = true;
 
@@ -1367,7 +1395,7 @@ dealerTurn();
   
     
 
- })
+ }
 
 function fadeOut(x){
 //  setTimeout(()=>{
@@ -1652,6 +1680,12 @@ function dealerLogic() {
 
 
     if(splitFlag){
+
+      if(dealerBJ){
+        mainGame.style.backgroundImage = "linear-gradient(to right, red, green, blue)";
+        dbj++;
+        localStorage.setItem("dbj",dbj);
+      }
        const hands = [
     { name: "Left", cards: split1Hand },
     { name: "Right", cards: split2Hand }
@@ -2098,12 +2132,12 @@ function resetGame(){
         buttons.forEach((button,i) => {
         // button.replaceChild(KS[i]);
         button.textContent = names[i];
-        if(button.querySelector('span') !== null){
+        // if(button.querySelector('span') !== null){
         button.appendChild(ks[i]);
-        }
+        // }
         button.disabled = true;
         button.classList.add("hold");
-        
+        // button.style.backgroundColor = "yellow"
         });
 
         gameStatus.textContent = "";
