@@ -1253,7 +1253,7 @@ dealerTurn();
     for(let i=0;i<playersCards.length;i++){
       let card = document.createElement("div");
     card.classList.add("card-specs","split-view");
-    if(split1Hand.some(item=>item.suit === "Hearts") || split1Hand.some(item=>item.suit === "Diamonds")){
+    if(playersCards[i].suit === "Hearts" || playersCards[i].suit === "Diamonds"){
       card.style.color = "red";
     }else{
            card.style.color = "black";
