@@ -24,6 +24,10 @@ let leftSplit = false;
 let rightSplit = false;
 let splitFlag = false;
 let standardGame = false;
+let leftDoubleFlag = false;
+let rightDoubleFlag = false;
+
+let handsPlayed = localStorage.getItem("handsPlayed") || 0;
 
 let hit = document.getElementById("hit");
 let stay = document.getElementById("stay");
@@ -767,6 +771,9 @@ function drawPlayerCards() {
 
      }
 
+
+     let leftStake = 0;
+     let rightStake = 0;
 // ***************************************************** DOUBLE TABLE *****************************************************
 
      double.addEventListener("click",()=>{          
@@ -803,8 +810,8 @@ function drawPlayerCards() {
         if(!leftSplit && !rightSplit){
 
         placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
-        wallet -= betAmount;
-        betAmount += betAmount;
+        wallet -= originalBet;
+        betAmount += originalBet;
         // rebetAmount = betAmount/2;
         walletDisplay.textContent = `$${wallet}`;   
         
@@ -812,14 +819,15 @@ function drawPlayerCards() {
         }
 
         if(splitFlag && leftSplit){
+          leftDoubleFlag = true;
         placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*1.5}</h2>`;
-        wallet -= betAmount;
-        betAmount = betAmount*1.5;
+        wallet -= leftStake;
+        leftStake *= 2;
         rebetAmount = betAmount / 2;
         walletDisplay.textContent = `$${wallet}`;  
 
                     leftSplitTotal = 0;
-           gameStatus.textContent = "DOUBLED ON LEFT SPLIT";
+           gameStatus.textContent = "DOUBLED ON LEFT SPLIT, RIGHT SPLIT IN PROGRESS!";
             // leftSplitTotal = 0;
             let nextCard = deckStack.pop();
 
@@ -888,9 +896,11 @@ function drawPlayerCards() {
 
 
         }else if(splitFlag && rightSplit){
-          placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount + originalBet}</h2>`;
-        wallet -= betAmount;
-        betAmount += originalBet;
+          rightDoubleFlag = true;
+        placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount + originalBet}</h2>`;
+        // betAmount = originalBet;
+        wallet -= rightStake;
+        rightStake *= 2;
         rebetAmount = betAmount;
         walletDisplay.textContent = `$${wallet}`; 
                         const buttons = [stay, hit, double,split];
@@ -1181,8 +1191,8 @@ function drawPlayerCards() {
 
               
         setTimeout(()=>{
-          console.log("Left Total - ",leftSplitTotal);
-          console.log("Right Total - ",rightSplitTotal);
+          // console.log("Left Total - ",leftSplitTotal);
+          // console.log("Right Total - ",rightSplitTotal);
           if(leftSplitTotal > 21 && rightSplitTotal > 21){
             // alert("gekki")
             leftSplit = false;
@@ -1308,8 +1318,9 @@ function splitTable(){
           splitFlag = false;
           return;
         }
-         
-        // console.log("Before Split, bet amount is - ",betAmount);
+        
+        leftStake = betAmount;
+        rightStake = betAmount;
         placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
         wallet -= betAmount;
         originalBet = betAmount;
@@ -1760,7 +1771,14 @@ function dealerLogic() {
 
 
     if(splitFlag){
+      console.log("BET AMOUNT AFTER SPLIT", betAmount)
+      if(leftDoubleFlag || rightDoubleFlag){
+        console.log("BET AMOUT AFTER SPLIT AND EITHER DOBULE - ", betAmount)
+      }
 
+      if(leftDoubleFlag && rightDoubleFlag){
+        console.log("BET AMOUNT AFTER SPLIT AND BOTH DOUBLE - ", betAmount)
+      }
       if(dealerBJ){
         mainGame.style.backgroundImage = "linear-gradient(to right, red, green, blue)";
         dbj++;
@@ -1866,25 +1884,39 @@ function dealerLogic() {
     return { ...hand, score, result: "LOSE" };
     }
   });
-
+  const stakes = [leftStake, rightStake];
   // Each split hand uses the original bet amount.
   // A win returns the stake plus equal winnings; a push returns the stake.
-  const payout = results.reduce((total, hand) => {
-    if (hand.result === "WIN") return total + betAmount;
-    if (hand.result === "PUSH") return total;
+  const payout = results.reduce((total, hand,index) => {
+    const stake = stakes[index];
+    if (hand.result === "WIN") return total + stake * 2;
+    if (hand.result === "PUSH") return total + stake;  
+
     return total;
   }, 0);
 
-  wallet += payout;
+
 
   gameStatus.textContent = results
     .map(hand => `${hand.name}: ${hand.result} (${hand.score})`)
     .join(" | ");
 
-  // placedBet.textContent = `Split round payout: $${payout}`;
-  placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${payout}</h2>`;
+const totalWagered = leftStake + rightStake;
+const netResult = payout - totalWagered;
 
-  // spareDeck.push(...split1Hand,...split2Hand, ...dealersCards);
+wallet += payout;
+walletDisplay.textContent = `$${wallet}`;
+localStorage.setItem("wallet", wallet);
+
+if (netResult > 0) {
+  placedBet.innerHTML =
+    `<h2>You Won</h2><h2 id="set-bet">$${netResult}</h2>`;
+} else if (netResult < 0) {
+  placedBet.innerHTML =
+    `<h2>You Lost</h2><h2 id="set-bet">$${Math.abs(netResult)}</h2>`;
+} else {
+  placedBet.innerHTML = `<h2>It's a PUSH</h2>`;
+}
   
 }
     else{
@@ -2114,7 +2146,7 @@ function dealerLogic() {
       splitFlag = false;
       leftSplit = false;
       rightSplit = false;
-      
+      handsPlayed++;
       
 
 }
@@ -2130,11 +2162,12 @@ let ks = document.querySelectorAll(".ks");
 function resetGame(){
 
 
-
+    localStorage.setItem("handsPlayed",handsPlayed);
 // resetDecks();
-
-    console.log("New Card Stack length is - ",spareDeck.length);
+    console.clear();
+    console.log("Hands Played on this Shoe is - ",handsPlayed);
     console.log("Old Card Stack length is - ",deckStack.length);
+    console.log("New Card Stack length is - ",spareDeck.length);
     newStart.style.backgroundColor = "";
     mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";
@@ -2168,6 +2201,7 @@ function resetGame(){
    
     
     if(deckStack.length < 20){
+    localStorage.removeItem(handsPlayed);
     deckStack = shuffle([...deckStack, ...spareDeck]);
     spareDeck = [];
      gameStats.textContent = "Shoe Shuffled!!";

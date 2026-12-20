@@ -983,6 +983,13 @@ button:active{
   /* color: red; */
 }
 
+.feedback-link{
+    position: absolute;
+    bottom: 0;
+    right: 7rem;
+    color: red;
+}
+
 /* ************************************* MEDIA QUERIES ****************************************** */
 
 @media (max-width: 600px) {
