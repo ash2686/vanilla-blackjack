@@ -940,11 +940,19 @@ function drawPlayerCards() {
 
         
         setTimeout(()=>{
-            if(rightSplitTotal > 21){
+          console.log("Left Total - ",leftSplitTotal);
+          console.log("Right Total - ",rightSplitTotal);
+          if(leftSplitTotal > 21 && rightSplitTotal > 21){
+            // alert("gekki")
+            leftSplit = false;
+          rightSplit = false;
+            dealerLogic();
+          }  
+          else if(rightSplitTotal > 21 && leftSplitTotal <= 21){
           leftSplit = false;
           rightSplit = false;
           clearFade(split1Block);
-          split1Block.style.backgroundColor = "red";
+          split2Block.style.backgroundColor = "red";
           dealerTurn();
         }else{
           clearFade(split1Block);
@@ -1147,16 +1155,41 @@ function drawPlayerCards() {
 
      
 
-        if(rightSplitTotal > 21){
+        // if(rightSplitTotal > 21){
+        //   leftSplit = false;
+        //   rightSplit = false;
+        //   clearFade(split1Block);
+        //   split2Block.style.backgroundColor = "red";
+
+        //   setTimeout(()=>{
+        //     dealerTurn();
+        //   },1000);         
+        // }
+
+              
+        setTimeout(()=>{
+          console.log("Left Total - ",leftSplitTotal);
+          console.log("Right Total - ",rightSplitTotal);
+          if(leftSplitTotal > 21 && rightSplitTotal > 21){
+            // alert("gekki")
+            leftSplit = false;
+          rightSplit = false;
+            dealerLogic();
+          }  
+          else if(rightSplitTotal > 21 && leftSplitTotal <= 21){
           leftSplit = false;
           rightSplit = false;
           clearFade(split1Block);
           split2Block.style.backgroundColor = "red";
-
-          setTimeout(()=>{
-            dealerTurn();
-          },1000);         
+          dealerTurn();
+        }else{
+          return;
         }
+        // else{
+          // clearFade(split1Block);
+          // dealerTurn();
+        // }
+        },1000)
 
 
 // dealerTurn();
@@ -1238,7 +1271,17 @@ document.addEventListener("keydown",(event)=>{
 
 function splitTable(){
    splitFlag = true;
-   split.disabled  = true;
+                     const buttons = [stay, hit, double,split];
+        doubleBet = true;
+        buttons.forEach((button) => {
+        const icon = document.createElement("i");
+        icon.classList.add("fa-solid", "fa-ban"); // Separate arguments, no comma
+
+        button.disabled = true;
+        button.innerHTML = "";
+        button.appendChild(icon);
+        button.classList.add("hold");
+        });
 
       if(splitFlag && (wallet < betAmount)){
           alert("Not possible, you dont have enough balance");
@@ -1388,6 +1431,19 @@ function splitTable(){
         
         fadeOut(split2Block);
         gameStatus.textContent = "LEFT SPLIT IN PROGRESS!"
+         const buttons = [stay, hit, double,split];
+        let names = ["STAY","HIT","DOUBLE","SPLIT"];
+
+        buttons.forEach((button,i) => {
+        // button.replaceChild(KS[i]);
+        button.textContent = names[i];
+        // if(button.querySelector('span') !== null){
+        button.appendChild(ks[i]);
+        // }
+        button.disabled = false;
+        // button.classList.add("hold");
+        // button.style.backgroundColor = "yellow"
+        });
       }
 
      },1000)
