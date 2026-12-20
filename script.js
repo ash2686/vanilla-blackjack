@@ -272,36 +272,37 @@ function shuffleDeck(deck) {
 const deck = createDeck();
 // shuffleDeck(deck);
 
-let deckStack = [];
- for (d = 0 ; d < 8 ; d++){
-        deckStack.push(...createDeck());
-    }
+// let deckStack = [];
+//  for (d = 0 ; d < 8 ; d++){
+//         deckStack.push(...createDeck());
+//     }
 
-shuffleDeck(deckStack); 
+// shuffleDeck(deckStack); 
 
-// function loadCards(key) {
-//   try {
-//     const saved = JSON.parse(localStorage.getItem(key) ?? "[]");
-//     return Array.isArray(saved) ? saved : [];
-//   } catch {
-//     return [];
-//   }
-// }
+function loadCards(key) {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
 
-// function saveShoe() {
-//   localStorage.setItem("deckStack", JSON.stringify(deckStack));
-//   localStorage.setItem("spareDeck", JSON.stringify(spareDeck));
-// }
+function saveShoe() {
+  localStorage.setItem("deckStack", JSON.stringify(deckStack));
+  localStorage.setItem("spareDeck", JSON.stringify(spareDeck));
+}
 
-// let deckStack = loadCards("deckStack");
-// let spareDeck = loadCards("spareDeck");
+let deckStack = loadCards("deckStack");
+let spareDeck = loadCards("spareDeck");
 
-// // Create and shuffle eight decks only the first time
-// if (deckStack.length === 0 && spareDeck.length === 0) {
-//   const eightDecks = Array.from({ length: 8 }, () => createDeck()).flat();
-//   deckStack = shuffleDeck(eightDecks);
-//   saveShoe();
-// }
+// Create and shuffle eight decks only the first time
+if (deckStack.length === 0 && spareDeck.length === 0) {
+  const eightDecks = Array.from({ length: 8 }, () => createDeck()).flat();
+  deckStack = shuffleDeck(eightDecks);
+  saveShoe();
+}
+
 
 
 
@@ -608,7 +609,7 @@ function clearGameBets(){
 
 // ***************************************************** Draw Players Cards ***************************************************** 
 function drawPlayerCards() {
-  console.log("Deck Stack has -", deckStack.length)
+  // console.log("Deck Stack has -", deckStack.length)
   let playersCard1 = deckStack.pop();
   let playersCard2 = deckStack.pop();  
   // let playersCard1 = {suit:"Hearts", rank:"6",value:6};
@@ -1732,7 +1733,10 @@ function dealerLogic() {
     localStorage.setItem("gc",gameCount);
     let playerBJ = playersCards.length === 2 && playerScore === 21;
     let dealerBJ = dealersCards.length === 2 && dealerScore === 21;
-
+     const hands = [
+    { name: "Left", cards: split1Hand },
+    { name: "Right", cards: split2Hand }
+  ];
 
 
     if(splitFlag){
@@ -1742,10 +1746,7 @@ function dealerLogic() {
         dbj++;
         localStorage.setItem("dbj",dbj);
       }
-       const hands = [
-    { name: "Left", cards: split1Hand },
-    { name: "Right", cards: split2Hand }
-  ];
+      
 
   const results = hands.map((hand,i) => {
     const score = calculateHandScore(hand.cards);
@@ -1862,6 +1863,9 @@ function dealerLogic() {
 
   // placedBet.textContent = `Split round payout: $${payout}`;
   placedBet.innerHTML = `<h2>You Won</h2><h2 id="set-bet">$${payout}</h2>`;
+
+  // spareDeck.push(...split1Hand,...split2Hand, ...dealersCards);
+  
 }
     else{
 
@@ -2076,14 +2080,23 @@ function dealerLogic() {
         button.classList.add("hold");
         });
 
+
+        if(splitFlag){
+          spareDeck.push(...split1Hand,...split2Hand, ...dealersCards);
+        }else{
+          spareDeck.push(...playersCards, ...dealersCards);
+        }
+
+
+       
       gameFlag = false;
       betFlag = false;
       splitFlag = false;
       leftSplit = false;
       rightSplit = false;
       
+      
 
-// spareDeck.push(...playersCards, ...dealersCards);
 }
 
 
@@ -2096,8 +2109,15 @@ let ks = document.querySelectorAll(".ks");
 
 function resetGame(){
 
-    // console.log("New Card Stack length is - ",spareDeck.length);
-    // console.log("Old Card Stack length is - ",deckStack.length);
+//           function resetDecks(){
+//   localStorage.removeItem("deckStack");
+//   localStorage.removeItem("spareDeck");
+// }
+
+// resetDecks();
+
+    console.log("New Card Stack length is - ",spareDeck.length);
+    console.log("Old Card Stack length is - ",deckStack.length);
     newStart.style.backgroundColor = "";
     mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";
@@ -2124,33 +2144,27 @@ function resetGame(){
     
     betAmount = 0;
 
-    // deckStack = [];
-    //  for (d = 0 ; d < 8 ; d++){
-    //     deckStack.push(...createDeck());
-    // }
-
-    // shuffleDeck(deckStack);
-
+   
     
-    
-    // if(deckStack.length < 20){
-    // deckStack = shuffle([...deckStack, ...spareDeck]);
-    // spareDeck = [];
-    // localStorage.setItem("deckStack",deckStack);
-    // localStorage.setItem("spareDeck",spareDeck);
-    // }
-
+    if(deckStack.length < 20){
+    deckStack = shuffle([...deckStack, ...spareDeck]);
+    spareDeck = [];
+     gameStats.textContent = "Shoe Shuffled!!";
+    localStorage.setItem("deckStack",deckStack);
+    localStorage.setItem("spareDeck",spareDeck);
+    }
+    saveShoe();
     // if (deckStack.length < 20) {
     //       deckStack = shuffleDeck([...deckStack, ...spareDeck]);
     //       spareDeck = [];
-    //       gameStats.textContent = "Shoe Shuffled!!";
+         
     //     }
 
-     deckStack = [];
-     for (d = 0 ; d < 8 ; d++){
-        deckStack.push(...createDeck());
-    }     
-    shuffleDeck(deckStack);
+    //  deckStack = [];
+    //  for (d = 0 ; d < 8 ; d++){
+    //     deckStack.push(...createDeck());
+    // }     
+    // shuffleDeck(deckStack);
 // saveShoe();
 
 
@@ -2226,6 +2240,8 @@ function resetGame(){
                 bb.disabled = betValue > wallet;           
             })
         }
+
+
 }
 
 
