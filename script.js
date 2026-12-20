@@ -16,6 +16,7 @@ let placeBet = document.getElementById("place-bet");
 let setBet = document.getElementById("set-bet");
 let placedBet = document.querySelector("#placed-bet");
 let betAmount = 0;
+let originalBet = 0;
 let clearBet = document.getElementById("clear-bet");
 
 let betFlag = false;
@@ -723,11 +724,12 @@ function drawPlayerCards() {
      function stayTable(){
             buttonPress.play();
         buttonPress.currentTime = 0;
-        let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
+        // let names = ["STAY","HIT","DOUBLE","INSURANCE","SPLIT"];
 
       if(splitFlag && leftSplit){
         leftSplit = false;
         rightSplit = true;
+        double.disabled = false;
         gameStatus.textContent = "RIGHT SPLIT IN PROGRESS";
         clearFade(split2Block);
         fadeOut(split1Block);
@@ -735,7 +737,7 @@ function drawPlayerCards() {
         leftSplit = false;
         rightSplit = false;
         gameStatus.textContent = "DEALERS TURN";
-
+        
         clearFade(split1Block);
       }
         
@@ -789,29 +791,29 @@ function drawPlayerCards() {
             playersTotal = 0;
 
              if(doubleBet && (wallet < betAmount)){
-          alert("Not possible, you dont have enough balance");
+          alert("Not enough balance");
           doubleBet = false;
           return;
         }
         
+
         if(!leftSplit && !rightSplit){
+
         placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
         wallet -= betAmount;
         betAmount += betAmount;
-        rebetAmount = betAmount;
-        walletDisplay.textContent = `$${wallet}`;        
+        // rebetAmount = betAmount/2;
+        walletDisplay.textContent = `$${wallet}`;   
+        
+
         }
 
-
         if(splitFlag && leftSplit){
-
-          betAmount = betAmount + (betAmount / 2);
-          placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount}</h2>`;
+        placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*1.5}</h2>`;
         wallet -= betAmount;
-        // betAmount += betAmount;
-        rebetAmount = betAmount - (betAmount * 2);
+        betAmount = betAmount*1.5;
+        rebetAmount = betAmount / 2;
         walletDisplay.textContent = `$${wallet}`;  
-
 
                     leftSplitTotal = 0;
            gameStatus.textContent = "DOUBLED ON LEFT SPLIT";
@@ -877,12 +879,16 @@ function drawPlayerCards() {
           clearFade(split2Block);
         }
 
+
+
+
+
+
         }else if(splitFlag && rightSplit){
-          betAmount = betAmount + (betAmount / 2);
-          placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount}</h2>`;
+          placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount + originalBet}</h2>`;
         wallet -= betAmount;
-        // betAmount += betAmount;
-        rebetAmount = betAmount - (betAmount * 2);
+        betAmount += originalBet;
+        rebetAmount = betAmount;
         walletDisplay.textContent = `$${wallet}`; 
                         const buttons = [stay, hit, double,split];
         doubleBet = true;
@@ -941,8 +947,8 @@ function drawPlayerCards() {
 
         
         setTimeout(()=>{
-          console.log("Left Total - ",leftSplitTotal);
-          console.log("Right Total - ",rightSplitTotal);
+          // console.log("Left Total - ",leftSplitTotal);
+          // console.log("Right Total - ",rightSplitTotal);
           if(leftSplitTotal > 21 && rightSplitTotal > 21){
             // alert("gekki")
             leftSplit = false;
@@ -1047,11 +1053,12 @@ function drawPlayerCards() {
      function hitTable(){
       buttonPress.play();
         buttonPress.currentTime = 0;
-        double.disabled = true;
+        
 
 
         if(splitFlag && leftSplit){
           leftSplitTotal = 0;
+           double.disabled = true;
            gameStatus.textContent = "LEFT SPLIT IN PROGRESS";
             // leftSplitTotal = 0;
             let nextCard = deckStack.pop();
@@ -1103,6 +1110,7 @@ function drawPlayerCards() {
           split1Block.style.backgroundColor = "red";
           fadeOut(split1Block);
           clearFade(split2Block);
+          double.disabled = false;
         }
 
 
@@ -1110,6 +1118,7 @@ function drawPlayerCards() {
 
 
 }else if(splitFlag && rightSplit){
+      double.disabled = false;
        rightSplitTotal = 0;
       gameStatus.textContent = "RIGHT SPLIT IN PROGRESS"; 
  let nextCard = deckStack.pop();
@@ -1202,6 +1211,7 @@ function drawPlayerCards() {
 
 }else{
         playersTotal = 0;
+        double.disabled = true;
         let nextCard = deckStack.pop();
 
         playersCards.push(nextCard);
@@ -1270,9 +1280,14 @@ document.addEventListener("keydown",(event)=>{
   splitTable();
  })
 
+function logBetAmount(ba){
+  console.log(ba);
+}
+
+
 function splitTable(){
    splitFlag = true;
-                     const buttons = [stay, hit, double,split];
+        const buttons = [stay, hit, double,split];
         doubleBet = true;
         buttons.forEach((button) => {
         const icon = document.createElement("i");
@@ -1289,13 +1304,15 @@ function splitTable(){
           splitFlag = false;
           return;
         }
-            
+         
+        // console.log("Before Split, bet amount is - ",betAmount);
         placedBet.innerHTML = `<h2>Players Bet</h2><h2 id="set-bet">$${betAmount*2}</h2>`;
         wallet -= betAmount;
+        originalBet = betAmount;
         betAmount += betAmount;
         rebetAmount = betAmount;
         walletDisplay.textContent = `$${wallet}`;
-
+        // console.log("After Split, bet amount is - ",betAmount);
 
    let splitCard1 = playersCards[0];
    let splitCard2 = playersCards[1];
@@ -1437,14 +1454,12 @@ function splitTable(){
 
         buttons.forEach((button,i) => {
         // button.replaceChild(KS[i]);
-        button.textContent = names[i];
-        // if(button.querySelector('span') !== null){
-        button.appendChild(ks[i]);
-        // }
-        button.disabled = false;
-        // button.classList.add("hold");
-        // button.style.backgroundColor = "yellow"
+        button.textContent = names[i];        
+        button.appendChild(ks[i]);      
+        button.disabled = false;       
         });
+
+        split.disabled = true;
       }
 
      },1000)
@@ -1594,6 +1609,7 @@ function drawDealerCards() {
 
       if(wallet < betAmount){
         double.disabled = true;
+        split.disabled = true;
       }   
       
       
@@ -2086,8 +2102,8 @@ function dealerLogic() {
         }else{
           spareDeck.push(...playersCards, ...dealersCards);
         }
-
-
+       saveShoe();
+        
        
       gameFlag = false;
       betFlag = false;
@@ -2109,10 +2125,7 @@ let ks = document.querySelectorAll(".ks");
 
 function resetGame(){
 
-//           function resetDecks(){
-//   localStorage.removeItem("deckStack");
-//   localStorage.removeItem("spareDeck");
-// }
+
 
 // resetDecks();
 
@@ -2144,16 +2157,20 @@ function resetGame(){
     
     betAmount = 0;
 
+    if(deckStack.length <= 50){
+      gameStatus.textContent = "Shoe Shuffle due in few hands!!";
+    }
+
    
     
     if(deckStack.length < 20){
     deckStack = shuffle([...deckStack, ...spareDeck]);
     spareDeck = [];
      gameStats.textContent = "Shoe Shuffled!!";
-    localStorage.setItem("deckStack",deckStack);
-    localStorage.setItem("spareDeck",spareDeck);
+    
+      saveShoe();
     }
-    saveShoe();
+  
     // if (deckStack.length < 20) {
     //       deckStack = shuffleDeck([...deckStack, ...spareDeck]);
     //       spareDeck = [];
@@ -2290,6 +2307,11 @@ function resetStats(){
 function removeBJS(){
   localStorage.removeItem("pbj");
   localStorage.removeItem("dbj")
+}
+
+          function resetDecks(){
+  localStorage.removeItem("deckStack");
+  localStorage.removeItem("spareDeck");
 }
 
 // removeBJS();
