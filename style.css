@@ -88,6 +88,27 @@ html, body {
     
 }
 
+.wallet-block.animate{
+    transform: rotateY(3deg);
+    animation: bank .4s 2 ease reverse;
+}
+
+
+@keyframes bank {
+  0%, 20%, 40%, 60%, 80% {
+    background-color: red;
+    transform: perspective(600px) rotateZ(3deg);
+  }
+  10%, 30%, 50%, 70%, 90% {
+    background-color: red;
+    transform: perspective(600px) rotateZ(-3deg);
+  }
+  100% {
+    background-color: red;
+    transform: perspective(600px) rotateZ(0deg);
+  }
+}
+
 #wallet-display{
     letter-spacing: .1rem;
 }

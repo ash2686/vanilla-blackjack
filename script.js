@@ -443,7 +443,8 @@ let maxBet = 10000;
                 bets.forEach(bb=>bb.disabled=true);
                }
             }else{
-                alert("Bank Balance Low!");
+                // alert("Bank Balance Low!");
+                walletBlock.classList.add("animate");
                 placeBet.disabled = true;
                 placeBet.textContent = "Recharge";
                 gameStatus.textContent = "You are out of Chips";
@@ -791,7 +792,9 @@ function drawPlayerCards() {
             playersTotal = 0;
 
              if(doubleBet && (wallet < betAmount)){
-          alert("Not enough balance");
+              walletBlock.classList.add("animate");
+
+          gameStatus.textContent = "Not enough balance";
           doubleBet = false;
           return;
         }
@@ -1300,7 +1303,8 @@ function splitTable(){
         });
 
       if(splitFlag && (wallet < betAmount)){
-          alert("Not possible, you dont have enough balance");
+          walletBlock.classList.add("animate");
+          gameStatus.textContent = "You dont have enough balance";
           splitFlag = false;
           return;
         }
