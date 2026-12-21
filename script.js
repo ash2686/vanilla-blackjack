@@ -27,7 +27,7 @@ let standardGame = false;
 let leftDoubleFlag = false;
 let rightDoubleFlag = false;
 
-let handsPlayed = localStorage.getItem("handsPlayed") || 0;
+let handsPlayed = parseInt(localStorage.getItem("handsPlayed")) || 0;
 
 let hit = document.getElementById("hit");
 let stay = document.getElementById("stay");
@@ -1771,14 +1771,7 @@ function dealerLogic() {
 
 
     if(splitFlag){
-      console.log("BET AMOUNT AFTER SPLIT", betAmount)
-      if(leftDoubleFlag || rightDoubleFlag){
-        console.log("BET AMOUT AFTER SPLIT AND EITHER DOBULE - ", betAmount)
-      }
 
-      if(leftDoubleFlag && rightDoubleFlag){
-        console.log("BET AMOUNT AFTER SPLIT AND BOTH DOUBLE - ", betAmount)
-      }
       if(dealerBJ){
         mainGame.style.backgroundImage = "linear-gradient(to right, red, green, blue)";
         dbj++;
@@ -2147,6 +2140,7 @@ if (netResult > 0) {
       leftSplit = false;
       rightSplit = false;
       handsPlayed++;
+      localStorage.setItem("handsPlayed",handsPlayed);
       
 
 }
@@ -2156,16 +2150,16 @@ if (netResult > 0) {
 let ks = document.querySelectorAll(".ks");
 // console.log("Keyboard Shortchut is - ",ks[0]);
 
-
+let messageFlag = false;
 
 
 function resetGame(){
 
-
-    localStorage.setItem("handsPlayed",handsPlayed);
-// resetDecks();
+    gameStatus.textContent = "";
+    // resetDecks();
     console.clear();
-    console.log("Hands Played on this Shoe is - ",handsPlayed);
+    console.log("Message Flag is - ",messageFlag);
+    console.log("Hands Played on this Shoe is (will reset on new shoe) - ",handsPlayed);
     console.log("Old Card Stack length is - ",deckStack.length);
     console.log("New Card Stack length is - ",spareDeck.length);
     newStart.style.backgroundColor = "";
@@ -2194,15 +2188,17 @@ function resetGame(){
     
     betAmount = 0;
 
-    if(deckStack.length <= 50){
+    if(deckStack.length <= 50 && !messageFlag){
       gameStatus.textContent = "Shoe Shuffle due in few hands!!";
+      messageFlag = true;
     }
 
    
     
     if(deckStack.length < 20){
-    localStorage.removeItem(handsPlayed);
-    deckStack = shuffle([...deckStack, ...spareDeck]);
+    localStorage.removeItem("handsPlayed");
+    console.log(handsPlayed);
+    deckStack = shuffleDeck([...deckStack, ...spareDeck]);
     spareDeck = [];
      gameStats.textContent = "Shoe Shuffled!!";
     
@@ -2265,7 +2261,7 @@ function resetGame(){
         // button.style.backgroundColor = "yellow"
         });
 
-        gameStatus.textContent = "";
+        
         placeBet.textContent = "Place Bet";
         // placedBet.textContent = "";
         // placeBet.style.backgroundColor ="white";
