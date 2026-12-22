@@ -2202,7 +2202,17 @@ function resetGame(){
     console.log(handsPlayed);
     deckStack = shuffleDeck([...deckStack, ...spareDeck]);
     spareDeck = [];
+    // deckStack = [];
      gameStats.textContent = "Shoe Shuffled!!";
+
+     if(deckStack.length > 416){
+      handsPlayed = 0;
+      localStorage.setItem("handsPlayed",handsPlayed);
+      spareDeck = [];
+      deckStack = [];
+      saveShoe();
+      window.location.reload();
+     }
     
       saveShoe();
     }
