@@ -2197,6 +2197,8 @@ function resetGame(){
     
     if(deckStack.length < 20){
     localStorage.removeItem("handsPlayed");
+    handsPlayed = 0;
+    localStorage.setItem("handsPlayed",handsPlayed);
     console.log(handsPlayed);
     deckStack = shuffleDeck([...deckStack, ...spareDeck]);
     spareDeck = [];
