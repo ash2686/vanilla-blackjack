@@ -2156,12 +2156,8 @@ let messageFlag = false;
 function resetGame(){
 
     gameStatus.textContent = "";
-    // resetDecks();
-    console.clear();
-    console.log("Message Flag is - ",messageFlag);
-    console.log("Hands Played on this Shoe is (will reset on new shoe) - ",handsPlayed);
-    console.log("Old Card Stack length is - ",deckStack.length);
-    console.log("New Card Stack length is - ",spareDeck.length);
+    
+
     newStart.style.backgroundColor = "";
     mainGame.style.backgroundImage = "none";
     mainGame.style.backgroundColor = "white";
@@ -2199,11 +2195,12 @@ function resetGame(){
     localStorage.removeItem("handsPlayed");
     handsPlayed = 0;
     localStorage.setItem("handsPlayed",handsPlayed);
-    console.log(handsPlayed);
     deckStack = shuffleDeck([...deckStack, ...spareDeck]);
     spareDeck = [];
     // deckStack = [];
-     gameStats.textContent = "Shoe Shuffled!!";
+    messageFlag = false;
+    gameStatus.textContent = "Shoe Shuffled!!";
+    saveShoe();
 
      if(deckStack.length > 416){
       handsPlayed = 0;
@@ -2211,10 +2208,11 @@ function resetGame(){
       spareDeck = [];
       deckStack = [];
       saveShoe();
+      messageFlag = false;
       window.location.reload();
      }
     
-      saveShoe();
+      
     }
   
     // if (deckStack.length < 20) {
@@ -2303,6 +2301,14 @@ function resetGame(){
                 bb.disabled = betValue > wallet;           
             })
         }
+
+
+            // resetDecks();
+    console.clear();
+    console.log("Message Flag is - ",messageFlag);
+    console.log("Hands Played on this Shoe is (will reset on new shoe) - ",handsPlayed);
+    console.log("Old Card Stack length is - ",deckStack.length);
+    console.log("New Card Stack length is - ",spareDeck.length);
 
 
 }
