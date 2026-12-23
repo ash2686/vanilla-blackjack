@@ -1115,7 +1115,7 @@ button:active{
 }
 
 .players-controls-block button{
-    width: 25%;
+    width: 22%;
     height: 70%;
     font-size: 1rem;
     box-shadow: 1px 1px 1px 1px black;
@@ -1168,7 +1168,7 @@ button:active{
 .players-block,.dealers-block{
     /* background-color: yellow; */
     width: 100%;
-    height: 40%;
+    height: 42%;
      /* background-color: blue; */
      position: relative;
 }
@@ -1182,20 +1182,20 @@ margin: 0 .5rem;
 }
 
 .dealers-total-block,.players-total-block{
-    width: 4rem;
-    height: 2rem;
-    font-size: .6rem;
+    width: 3rem;
+    height: 1.8rem;
+    font-size: .4rem;
    
 }
 
 .players-draw-block{
-    width: 90%;
+    width: 95%;
     top: 10%;
     left: 50%;
     transform: translateX(-50%);
 }
 .dealers-draw-block{
-    width: 90%;
+    width: 95%;
     bottom: 10%;
     left: 50%;
     transform: translateX(-50%);
@@ -1286,8 +1286,8 @@ margin: 0 .5rem;
          position: absolute;
         top: 0;
         left: 0;
-        width: 8rem;
-        height: 2.5rem;
+        width: 3rem;
+        height: 1.8rem;
         /* background-color: red; */
         display: flex;
         flex-direction: column;
@@ -1296,7 +1296,7 @@ margin: 0 .5rem;
         border-radius: 0 0 5px 5px;
         border: 1px solid black;
             box-shadow: 2px 2px 2px 2px black;
-            font-size: .7rem;
+            font-size: .4rem;
 }
 
 
