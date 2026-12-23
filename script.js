@@ -2373,7 +2373,7 @@ function resetStats(){
       messageFlag = false;
 }
 
-resetStats();
+// resetStats();
 
 
           function resetDecks(){
