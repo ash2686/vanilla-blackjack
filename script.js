@@ -1760,8 +1760,7 @@ function dealerLogic() {
     playerWins = Number(playerWins);
     dealerWins = Number(dealerWins);
     pushGames = Number(pushGames);
-    gameCount += 1;
-    localStorage.setItem("gc",gameCount);
+    
     let playerBJ = playersCards.length === 2 && playerScore === 21;
     let dealerBJ = dealersCards.length === 2 && dealerScore === 21;
      const hands = [
@@ -1771,6 +1770,9 @@ function dealerLogic() {
 
 
     if(splitFlag){
+
+      gameCount += 2;
+    localStorage.setItem("gc",gameCount);
 
       if(dealerBJ){
         mainGame.style.backgroundImage = "linear-gradient(to right, red, green, blue)";
@@ -1913,7 +1915,8 @@ if (netResult > 0) {
   
 }
     else{
-
+      gameCount += 1;
+    localStorage.setItem("gc",gameCount);
 
     if (playerBJ && dealerBJ) {
         bjPush.play();
@@ -2354,19 +2357,30 @@ function resetStats(){
     localStorage.removeItem("pw");
     localStorage.removeItem("dw");
     localStorage.removeItem("pg");
+    localStorage.removeItem("pbj");
+    localStorage.removeItem("dbj");
+
+    localStorage.removeItem("playerStreak");
+    localStorage.removeItem("dealerStreak");
+    localStorage.removeItem("highPlayerS");
+    localStorage.removeItem("highDealerS");
+
+       handsPlayed = 0;
+      localStorage.setItem("handsPlayed",handsPlayed);
+      spareDeck = [];
+      deckStack = [];
+      saveShoe();
+      messageFlag = false;
 }
 
-function removeBJS(){
-  localStorage.removeItem("pbj");
-  localStorage.removeItem("dbj")
-}
+resetStats();
+
 
           function resetDecks(){
   localStorage.removeItem("deckStack");
   localStorage.removeItem("spareDeck");
 }
 
-// removeBJS();
-// resetStats();
+
 
 
