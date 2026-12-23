@@ -17,6 +17,7 @@ html, body {
     display: flex;
     justify-content: center;
     align-items: center;
+
 }
 
 #VC{
@@ -324,6 +325,7 @@ html, body {
     display: flex;
     flex-direction: column;   
     display: none; 
+    background-color: aqua;
     transition: background-color .3s ease, background-image .3s ease;
     /* z-index: 50; */
     /* background-image: conic-gradient(red, yellow, green, blue,red); */
@@ -1165,7 +1167,7 @@ button:active{
 
 .players-block,.dealers-block{
     /* background-color: yellow; */
-    width: 100%;
+    width: 100%;reak
     height: 40%;
      /* background-color: blue; */
      position: relative;
