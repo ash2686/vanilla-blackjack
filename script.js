@@ -1840,11 +1840,15 @@ function dealerLogic() {
         split2Block.style.backgroundColor = "green"
       }
       return { ...hand, score, result: "WIN" };
-    }else if(score === dealerScore) {
+    }else if(score === dealerScore) {        
       if(i===0){
-        split1Block.style.backgroundColor = "orange"
+        split1Block.style.backgroundColor = "orange";
+        pushGames += 1;
+        localStorage.setItem("pg",pushGames);
       }else{
-        split2Block.style.backgroundColor = "orange"
+        split2Block.style.backgroundColor = "orange";
+        pushGames += 1;
+        localStorage.setItem("pg",pushGames);
       }
       return { ...hand, score, result: "PUSH" };
     }else{
@@ -2085,12 +2089,12 @@ if (netResult > 0) {
         pushGame.currentTime = 0;
         gameStatus.textContent = "It's a PUSH!";
         pushGames += 1;
+        localStorage.setItem("pg",pushGames);
         placedBet.textContent = "PUSH";
         placedBet.style.backgroundColor = "orange";
         // placedBet.style.border = "4px solid orange";
         walletBlock.style.backgroundColor = "orange";
         mainGame.style.backgroundColor = "orange";
-        localStorage.setItem("pg",pushGames);
         wallet += betAmount; // Refund original bet
     }
 
