@@ -621,7 +621,7 @@ function drawPlayerCards() {
   // let playersCard1 = {suit:"Hearts", rank:"6",value:6};
   // let playersCard1 = {suit:"Hearts", rank:"10",value:10};
     // let playersCard1 = {suit:"Spades", rank:"A",value:11};
-    // let playersCard2 = {suit:"Hearts",rank:"K",value:10};
+  // let playersCard2 = {suit:"Hearts",rank:"K",value:10};
   playersCards.push(playersCard1,playersCard2);
   
   let i = 1;
@@ -1375,6 +1375,7 @@ function splitTable(){
      let i = 0;
      let interval = setInterval(()=>{
       let nextCard = deckStack.pop();
+      // let nextCard = {suit:"Clubs",rank:"K",value:10};
 
       if(i === 0){
 
@@ -1561,7 +1562,7 @@ function drawDealerCards() {
   let dealersCard2 = deckStack.pop();
 
   // let dealersCard1 = {suit:"Hearts", rank:"A",value:11};
-  // let dealersCard1 = {suit:"Hearts", rank:"A",value:11};
+  // let dealersCard1 = {suit:"Clubs", rank:"10",value:10};
   // let dealersCard2 = {suit:"Hearts",rank:"K",value:10};
 
   bjCard = dealersCard2;
@@ -2211,8 +2212,11 @@ function resetGame(){
     messageFlag = false;
     alert("Shoe Shuffled!!");
     saveShoe();
+     
+    let checkDeck = [...deckStack, ...spareDeck]
+     if(checkDeck.length > 416){
 
-     if(deckStack.length > 416){
+      gameStatus.textContent = "Shoe Reset!";
       handsPlayed = 0;
       localStorage.setItem("handsPlayed",handsPlayed);
       spareDeck = [];
