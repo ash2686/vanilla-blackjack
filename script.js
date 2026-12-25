@@ -1912,7 +1912,9 @@ if (netResult > 0) {
 } else {
   placedBet.innerHTML = `<h2>It's a PUSH</h2>`;
 }
-  
+        handsPlayed += 2;
+        localStorage.setItem("handsPlayed",handsPlayed);
+
 }
     else{
       gameCount += 1;
@@ -2094,6 +2096,8 @@ if (netResult > 0) {
 
     walletDisplay.textContent = `$${wallet}`;
     localStorage.setItem("wallet", wallet);
+    handsPlayed++;
+      localStorage.setItem("handsPlayed",handsPlayed);
   }
     if(wallet < 20){
       setTimeout(()=>{
@@ -2142,8 +2146,7 @@ if (netResult > 0) {
       splitFlag = false;
       leftSplit = false;
       rightSplit = false;
-      handsPlayed++;
-      localStorage.setItem("handsPlayed",handsPlayed);
+      
       
 
 }
@@ -2202,7 +2205,7 @@ function resetGame(){
     spareDeck = [];
     // deckStack = [];
     messageFlag = false;
-    gameStatus.textContent = "Shoe Shuffled!!";
+    alert("Shoe Shuffled!!");
     saveShoe();
 
      if(deckStack.length > 416){
@@ -2308,8 +2311,8 @@ function resetGame(){
 
             // resetDecks();
     console.clear();
-    console.log("Message Flag is - ",messageFlag);
-    console.log("Hands Played on this Shoe is (will reset on new shoe) - ",handsPlayed);
+    // console.log("Message Flag is - ",messageFlag);
+    // console.log("Hands Played on this Shoe is (will reset on new shoe) - ",handsPlayed);
     console.log("Old Card Stack length is - ",deckStack.length);
     console.log("New Card Stack length is - ",spareDeck.length);
 
